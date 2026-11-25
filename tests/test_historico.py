@@ -187,3 +187,50 @@ def test_caminhos_do_commit_equivale_a_modified_files(repo_sintetico):
         renomeacoes += sum(1 for o, nw in obtido if o and nw and o != nw)
         n += 1
     assert n >= 3 and renomeacoes >= 1
+
+
+def test_ramo_padrao_e_origin_head_mesmo_com_outro_ramo_em_checkout(tmp_path):
+    """Clone com origin/HEAD = main, mas com o checkout em 'dev': a extração segue o ramo padrão (main),
+    ignora o commit exclusivo de 'dev' e classifica módulo de infraestrutura em outros_modulos."""
+    origem = tmp_path / "origem"
+    origem.mkdir()
+    git(origem, "init", "-q", "-b", "main")
+    escreve(origem, "a/x.txt", "x\n")
+    escreve(origem, "b/x.txt", "x\n")
+    c_main = commit(origem, "main 1")
+    escreve(origem, "gw/g.txt", "g\n")
+    c_gw = commit(origem, "main 2 so infra")
+    git(origem, "checkout", "-q", "-b", "dev")
+    escreve(origem, "a/dev.txt", "d\n")
+    c_dev = commit(origem, "so em dev")
+    git(origem, "checkout", "-q", "main")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", str(origem), str(clone)], check=True, capture_output=True)
+    git(clone, "checkout", "-q", "-b", "dev", "origin/dev")  # checkout fora do ramo padrao
+    assert git(clone, "rev-parse", "--abbrev-ref", "HEAD") == "dev"
+    assert H.ramo_padrao(clone) == "main"
+    mj = tmp_path / "m.json"
+    mj.write_text(json.dumps(MODULOS), encoding="utf-8")
+    H.extrair(clone, mj, tmp_path / "c.csv")
+    df = pd.read_csv(tmp_path / "c.csv", dtype=str, keep_default_na=False).set_index("sha")
+    assert set(df.index) == {c_main, c_gw} and c_dev not in df.index
+    assert (df.loc[c_gw, "servicos"], df.loc[c_gw, "componentes"], df.loc[c_gw, "outros_modulos"]) == ("", "", "gw")
+
+
+def test_n_arquivos_conta_caminhos_distintos_incluindo_fora_de_modulo_e_renomeacao_entre_modulos(tmp_path):
+    repo = tmp_path / "r"
+    repo.mkdir()
+    git(repo, "init", "-q", "-b", "main")
+    conteudo = "".join(f"linha {i}\n" for i in range(40))
+    escreve(repo, "a/mover.txt", conteudo)
+    escreve(repo, "b/outro.txt", "o\n")
+    commit(repo, "base")
+    git(repo, "mv", "a/mover.txt", "b/mover.txt")
+    escreve(repo, "docs/leia.md", "d\n")  # fora de modulo: conta em n_arquivos, nao em modulo
+    sha = commit(repo, "renomeia a -> b e toca docs")
+    mj = tmp_path / "m.json"
+    mj.write_text(json.dumps(MODULOS), encoding="utf-8")
+    H.extrair(repo, mj, tmp_path / "c.csv")
+    df = pd.read_csv(tmp_path / "c.csv", dtype=str, keep_default_na=False).set_index("sha")
+    # renomeacao entre modulos conta so no destino (b); a saida de 'a' nao e creditada (DECISOES D-MIN-3)
+    assert (df.loc[sha, "servicos"], df.loc[sha, "n_arquivos"]) == ("b", "2")

@@ -1,0 +1,6 @@
+teste,n,estatistica,p,so_descritivo
+spearman_abrangencia_x_taxa,40,0.021436818381546343,0.8955426447284731,False
+kruskal_taxa_por_classe,40,0.10127122641510228,0.9506250026247028,False
+classe_dominio_mediana,16,0.8,,True
+classe_misto_mediana,5,0.7777777777777778,,True
+classe_tecnico_mediana,19,0.7,,True

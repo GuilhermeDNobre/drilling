@@ -29,6 +29,9 @@ def _para_conjunto(v) -> frozenset:
 
 def preparar_commits(df: pd.DataFrame) -> pd.DataFrame:
     """Converte colunas ';'-separadas em frozensets (``set_servicos`` etc.). Não altera ``df``."""
+    ausentes = [c for c in ("servicos", "componentes") if c not in df]
+    if ausentes:  # coluna ausente não pode virar "nenhum serviço/componente" em silêncio
+        raise ValueError(f"CSV de commits sem as colunas obrigatórias: {ausentes}")
     out = df.copy()
     for c in COLS_LISTA:
         out["set_" + c] = out[c].map(_para_conjunto) if c in out else [frozenset()] * len(out)
@@ -182,7 +185,10 @@ def taxa_propagacao(commits: pd.DataFrame, modulos: dict) -> pd.DataFrame:
 
 def p95_arquivos(commits: pd.DataFrame) -> float:
     """Percentil 95 de ``n_arquivos`` (interpolação linear, ``numpy.percentile`` padrão)."""
-    return float(np.percentile(commits["n_arquivos"].astype(float), 95))
+    n = pd.to_numeric(commits["n_arquivos"], errors="raise").astype(float)
+    if n.isna().any():  # NaN faria "n_arquivos <= P95" descartar todos os commits em silêncio
+        raise ValueError("n_arquivos com valores vazios: não é possível calcular o P95")
+    return float(np.percentile(n, 95))
 
 
 def filtrar_p95(commits: pd.DataFrame) -> tuple[pd.DataFrame, float]:

@@ -13,8 +13,10 @@ Decisões estatísticas (ver DECISOES.md):
   Família de Holm POR SISTEMA = {análise original, análise de sensibilidade (sem commits > P95)}.
   Testes sem p-valor (grupo com n < 2) ficam fora da família; ficam só descritivos.
 - Delta de Cliff positivo = pares COM componente tendem a ter Jaccard maior.
-- RQ3: Spearman(abrangência, taxa) por sistema (n >= 3 componentes com taxa definida e ambos
-  não constantes); Kruskal-Wallis por classe só se houver >= 2 classes e todas com n >= 2.
+- RQ3: Spearman(abrangência, taxa) por sistema: p-valor só com n >= 5 componentes com taxa definida
+  e ambas as variáveis não constantes (``SPEARMAN_N_MIN``); abaixo disso (n = 3 ou 4) reporta-se só
+  o rho descritivo, sem p. Kruskal-Wallis por classe só se houver >= 2 classes e TODAS com n >= 3
+  (``KRUSKAL_N_CLASSE_MIN``); caso contrário só n e mediana por classe (D-EST-6 em DECISOES.md).
   Spearman e Kruskal-Wallis não entram na família de Holm (a metodologia restringe o Holm à RQ2).
 - Agregado entre sistemas: apenas descritivo.
 """
@@ -24,6 +26,7 @@ import argparse
 import math
 import random
 import sys
+import unicodedata
 import warnings
 from pathlib import Path
 from typing import Optional
@@ -37,6 +40,10 @@ from . import metricas as M
 SEMENTE = 865681335
 ALFA = 0.05
 N_AMOSTRA = 20
+# Amostra mínima para reportar p-valor na RQ3 (D-EST-6). Abaixo disso, só estatística descritiva.
+SPEARMAN_N_MIN = 5          # componentes com taxa de propagação definida
+KRUSKAL_CLASSES_MIN = 2     # classes distintas presentes
+KRUSKAL_N_CLASSE_MIN = 3    # componentes por classe (todas as classes presentes)
 
 
 # ---------------------------------------------------------------- estatística
@@ -90,7 +97,9 @@ def mann_whitney(com, sem) -> dict:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             res = stats.mannwhitneyu(com, sem, alternative="two-sided")
-        r["U"], r["p"], r["so_descritivo"] = float(res.statistic), float(res.pvalue), False
+        # todos os valores idênticos: o SciPy devolve p = NaN (variância nula); isso é "sem teste"
+        r["U"], r["p"] = float(res.statistic), float(res.pvalue)
+        r["so_descritivo"] = bool(np.isnan(res.pvalue))
     return r
 
 
@@ -123,33 +132,70 @@ def analisar_rq2(commits: pd.DataFrame, modulos: dict) -> pd.DataFrame:
     return out
 
 
+def spearman_abrangencia(valido: pd.DataFrame) -> dict:
+    """Spearman(abrangência, taxa de propagação) sobre componentes com taxa definida. rho é sempre
+    reportado quando calculável (n >= 3, variáveis não constantes); o p-valor só com
+    n >= ``SPEARMAN_N_MIN`` (senão ``so_descritivo = True`` e p = NaN)."""
+    sp = {"n": len(valido), "rho": np.nan, "p": np.nan, "so_descritivo": True}
+    if (len(valido) >= 3 and valido["abrangencia"].nunique() > 1
+            and valido["taxa_propagacao"].nunique() > 1):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            res = stats.spearmanr(valido["abrangencia"], valido["taxa_propagacao"])
+        sp["rho"] = float(res.statistic)  # sempre reportado como descritivo
+        if len(valido) >= SPEARMAN_N_MIN and not np.isnan(res.pvalue):  # D-EST-6
+            sp.update(p=float(res.pvalue), so_descritivo=False)
+    return sp
+
+
+def kruskal_por_classe(valido: pd.DataFrame) -> pd.DataFrame:
+    """Taxas de propagação por classe (coluna ``classe``). Componentes sem classe ficam de fora.
+    Kruskal-Wallis só com >= ``KRUSKAL_CLASSES_MIN`` classes e TODAS com n >= ``KRUSKAL_N_CLASSE_MIN``."""
+    v = valido.dropna(subset=["classe"])
+    grupos = {c: g["taxa_propagacao"].tolist() for c, g in v.groupby("classe")}
+    linhas = [{"classe": c, "n": len(g), "mediana": float(np.median(g))} for c, g in sorted(grupos.items())]
+    kw = pd.DataFrame(linhas, columns=["classe", "n", "mediana"])
+    kw["H"], kw["p"], kw["so_descritivo"] = np.nan, np.nan, True
+    if (len(grupos) >= KRUSKAL_CLASSES_MIN
+            and all(len(g) >= KRUSKAL_N_CLASSE_MIN for g in grupos.values())):
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                res = stats.kruskal(*grupos.values())
+            if not np.isnan(res.pvalue):  # versões novas do SciPy devolvem NaN (sem erro) se tudo é idêntico
+                kw["H"], kw["p"], kw["so_descritivo"] = float(res.statistic), float(res.pvalue), False
+        except ValueError:  # versões antigas: todos os valores idênticos
+            pass
+    return kw
+
+
 def analisar_rq3(commits: pd.DataFrame, modulos: dict, classes: Optional[dict[str, str]] = None):
     """Devolve (tabela de propagação por componente, dict Spearman, DataFrame Kruskal por classe)."""
     prop = M.taxa_propagacao(commits, modulos)
     if classes:
         prop["classe"] = prop["componente"].map(classes)
     valido = prop.dropna(subset=["taxa_propagacao"])
-    sp = {"n": len(valido), "rho": np.nan, "p": np.nan, "so_descritivo": True}
-    if (len(valido) >= 3 and valido["abrangencia"].nunique() > 1
-            and valido["taxa_propagacao"].nunique() > 1):
-        res = stats.spearmanr(valido["abrangencia"], valido["taxa_propagacao"])
-        sp.update(rho=float(res.statistic), p=float(res.pvalue), so_descritivo=False)
-    kw = None
-    if classes:
-        v = valido.dropna(subset=["classe"])
-        grupos = {c: g["taxa_propagacao"].tolist() for c, g in v.groupby("classe")}
-        linhas = [{"classe": c, "n": len(g), "mediana": float(np.median(g))} for c, g in sorted(grupos.items())]
-        kw = pd.DataFrame(linhas, columns=["classe", "n", "mediana"])
-        kw["H"], kw["p"], kw["so_descritivo"] = np.nan, np.nan, True
-        if len(grupos) >= 2 and all(len(g) >= 2 for g in grupos.values()):
-            try:
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    res = stats.kruskal(*grupos.values())
-                kw["H"], kw["p"], kw["so_descritivo"] = float(res.statistic), float(res.pvalue), False
-            except ValueError:  # todos os valores idênticos
-                pass
+    sp = spearman_abrangencia(valido)
+    kw = kruskal_por_classe(valido) if classes else None
     return prop, sp, kw
+
+
+def agregado_rq3(prop: pd.DataFrame) -> pd.DataFrame:
+    """Spearman e Kruskal-Wallis com os componentes de TODOS os sistemas juntos (exploratório: não há
+    independência entre componentes do mesmo sistema). Uma linha por teste; ``prop`` pode ter ``classe``."""
+    valido = prop.dropna(subset=["taxa_propagacao"])
+    sp = spearman_abrangencia(valido)
+    linhas = [{"teste": "spearman_abrangencia_x_taxa", "n": sp["n"], "estatistica": sp["rho"], "p": sp["p"],
+               "so_descritivo": sp["so_descritivo"]}]
+    if "classe" in valido and valido["classe"].notna().any():
+        kw = kruskal_por_classe(valido)
+        linhas.append({"teste": "kruskal_taxa_por_classe", "n": int(kw["n"].sum()),
+                       "estatistica": kw["H"].iloc[0], "p": kw["p"].iloc[0],
+                       "so_descritivo": bool(kw["so_descritivo"].iloc[0])})
+        for r in kw.itertuples():
+            linhas.append({"teste": f"classe_{r.classe}_mediana", "n": r.n, "estatistica": r.mediana,
+                           "p": np.nan, "so_descritivo": True})
+    return pd.DataFrame(linhas, columns=["teste", "n", "estatistica", "p", "so_descritivo"])
 
 
 def amostra_inspecao(commits: pd.DataFrame, repo: str, n: int = N_AMOSTRA,
@@ -173,7 +219,8 @@ def amostra_inspecao(commits: pd.DataFrame, repo: str, n: int = N_AMOSTRA,
 
 def _tex_escape(s) -> str:
     return (str(s).replace("\\", r"\textbackslash{}").replace("_", r"\_").replace("&", r"\&")
-            .replace("%", r"\%").replace("#", r"\#"))
+            .replace("%", r"\%").replace("#", r"\#")
+            .replace("~", r"\textasciitilde{}").replace("^", r"\textasciicircum{}"))
 
 
 def _num(v, casas=2) -> str:
@@ -210,11 +257,30 @@ def tabela_tex(df: pd.DataFrame, colunas: list[tuple[str, str, str]]) -> str:
 
 # ---------------------------------------------------------------- orquestração
 
+CLASSES_VALIDAS = ("tecnico", "dominio", "misto")
+
+
+def _norm_classe(v) -> str:
+    s = unicodedata.normalize("NFKD", str(v)).encode("ascii", "ignore").decode().strip().lower()
+    return s
+
+
 def carregar_classes(caminho) -> Optional[pd.DataFrame]:
+    """Lê ``classes_componentes.csv`` (repo, componente, classe). Rótulos são normalizados (sem acento,
+    minúsculos) e devem ser ``tecnico|dominio|misto``; rótulo desconhecido, vazio ou (repo, componente)
+    duplicado interrompe a análise (um erro de digitação criaria uma classe espúria no Kruskal)."""
     caminho = Path(caminho)
     if not caminho.exists():
         return None
-    return pd.read_csv(caminho, dtype=str)
+    df = pd.read_csv(caminho, dtype=str)
+    df["classe"] = df["classe"].map(_norm_classe)
+    invalidas = sorted(set(df["classe"]) - set(CLASSES_VALIDAS))
+    if invalidas:
+        raise ValueError(f"{caminho}: rótulos de classe inválidos {invalidas}; use {CLASSES_VALIDAS}")
+    dup = df[df.duplicated(["repo", "componente"], keep=False)]
+    if len(dup):
+        raise ValueError(f"{caminho}: (repo, componente) duplicados: {dup[['repo', 'componente']].values.tolist()}")
+    return df
 
 
 def analisar_sistema(stem: str, modulos_dir: Path, commits_dir: Path, out: Path,
@@ -233,6 +299,12 @@ def analisar_sistema(stem: str, modulos_dir: Path, commits_dir: Path, out: Path,
     rq2 = analisar_rq2(commits, modulos)
     rq2.insert(0, "repo", repo)
     prop, sp, kw = analisar_rq3(commits, modulos, classes)
+    if classes:  # classificação parcial ou com nome errado não pode passar despercebida
+        sem_classe = sorted(set(prop["componente"]) - set(classes))
+        desconhecidos = sorted(set(classes) - set(prop["componente"]))
+        if sem_classe or desconhecidos:
+            print(f"AVISO {repo}: componentes sem classe {sem_classe}; classes de componentes inexistentes "
+                  f"{desconhecidos}", file=sys.stderr)
     prop.insert(0, "repo", repo)
     amostra = amostra_inspecao(commits, repo)
     amostra.to_csv(out / f"amostra_inspecao_{repo.replace('/', '__')}.csv", index=False)
@@ -246,6 +318,7 @@ def analisar_sistema(stem: str, modulos_dir: Path, commits_dir: Path, out: Path,
                    "sens_jaccard_mediana_com": res_s["jaccard_mediana_com"],
                    "sens_jaccard_mediana_sem": res_s["jaccard_mediana_sem"]})
     resumo["spearman_n"], resumo["spearman_rho"], resumo["spearman_p"] = sp["n"], sp["rho"], sp["p"]
+    resumo["spearman_so_descritivo"] = sp["so_descritivo"]
     abr = M.abrangencia_componentes(modulos)["abrangencia"]
     resumo.update({"n_componentes": len(abr),
                    "abrangencia_mediana": float(abr.median()) if len(abr) else np.nan,
@@ -289,6 +362,10 @@ def executar(modulos_dir, commits_dir, out, classes_csv, sistemas: list[str]) ->
     prop.to_csv(out / "rq3_propagacao.csv", index=False)
     if kws:
         pd.concat(kws, ignore_index=True).to_csv(out / "rq3_kruskal.csv", index=False)
+
+    # RQ3 agregado EXPLORATÓRIO (D-EST-6): componentes de todos os sistemas juntos. Não é independente
+    # (componentes do mesmo sistema compartilham o histórico); serve para a equipe decidir se vale o relato.
+    agregado_rq3(prop).to_csv(out / "rq3_agregado_exploratorio.csv", index=False)
 
     # Agregado (apenas descritivo): mediana/IQR/máx entre todos os componentes e medianas dos sistemas.
     abr_all = prop["abrangencia"].astype(float)

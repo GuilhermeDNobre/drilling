@@ -1,0 +1,15 @@
+repo,classe,n,mediana,H,p,so_descritivo
+abixen/abixen-platform,misto,1,0.8617021276595744,,,True
+asc-lab/micronaut-microservices-poc,dominio,2,0.9469086021505376,,,True
+asc-lab/micronaut-microservices-poc,tecnico,1,0.9473684210526315,,,True
+makeitfine-org/mif,tecnico,1,0.35714285714285715,,,True
+mrbw/chaos-monkey-spring-boot-demo,dominio,1,1.0,,,True
+pravega/pravega,dominio,4,0.4197916666666667,,,True
+pravega/pravega,misto,2,0.8888888888888888,,,True
+pravega/pravega,tecnico,7,0.6666666666666666,,,True
+projecteka/consent-manager,misto,1,0.6153846153846154,,,True
+recklyss/scaffold-cloud,dominio,4,0.8974358974358975,,,True
+recklyss/scaffold-cloud,tecnico,2,0.7572765072765073,,,True
+spinnaker/spinnaker,dominio,5,0.8,,,True
+spinnaker/spinnaker,misto,1,0.45454545454545453,,,True
+spinnaker/spinnaker,tecnico,8,0.6833333333333333,,,True

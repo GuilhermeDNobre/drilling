@@ -185,3 +185,56 @@ def test_deq2_resumo_conta_universais_e_reporta_as_duas_regras():
     # sem universais, as duas regras coincidem
     r0 = M.resumo(commits_sinteticos(), modulos_sinteticos())
     assert r0["n_componentes_universais"] == 0 and r0["n_pares_com"] == r0["n_pares_com_literal"]
+
+
+def test_preparar_commits_sem_colunas_obrigatorias_falha():
+    """Coluna ausente não pode virar 'nenhum serviço' em silêncio."""
+    with pytest.raises(ValueError, match="servicos"):
+        M.preparar_commits(pd.DataFrame({"sha": ["a"], "componentes": [""], "n_arquivos": [1]}))
+    with pytest.raises(ValueError, match="componentes"):
+        M.preparar_commits(pd.DataFrame({"sha": ["a"], "servicos": [""], "n_arquivos": [1]}))
+
+
+def test_p95_com_n_arquivos_vazio_falha_em_vez_de_descartar_tudo():
+    df = commits_sinteticos()
+    df.loc[3, "n_arquivos"] = float("nan")
+    with pytest.raises(ValueError, match="n_arquivos"):
+        M.filtrar_p95(df)
+
+
+def test_commit_so_de_componente_conta_no_denominador_e_na_propagacao_sem_propagar():
+    df = M.preparar_commits(pd.DataFrame({
+        "sha": ["1", "2", "3"], "n_arquivos": [1, 1, 2], "servicos": ["", "", "a;b"],
+        "componentes": ["k", "k", "k"], "outros_modulos": ""}))
+    mod = {"modulos": [{"nome": n, "dir": n, "tipo": "servico"} for n in "abc"] +
+                      [{"nome": "k", "dir": "k", "tipo": "componente"}],
+           "componentes": [{"nome": "k", "dir": "k", "dependentes_diretos": ["a", "b"],
+                            "dependentes_total": ["a", "b"], "abrangencia": 2, "abrangencia_direta": 2}]}
+    assert M.proporcao_multisservico(df) == pytest.approx(1 / 3)
+    t = M.taxa_propagacao(df, mod).iloc[0]
+    assert (t.n_commits, t.n_propagou) == (3, 1) and t.taxa_propagacao == pytest.approx(1 / 3)
+    tp = M.parcela_multisservico_toca_componente(df, mod)
+    assert (tp["n_multi"], tp["n_toca"]) == (1, 1)
+
+
+def test_sistema_sem_pares_validos_um_servico_e_sem_servico():
+    df = M.preparar_commits(pd.DataFrame({
+        "sha": ["1", "2"], "n_arquivos": [1, 2], "servicos": ["a", ""], "componentes": ["", ""],
+        "outros_modulos": ""}))
+    um = {"modulos": [{"nome": "a", "dir": "a", "tipo": "servico"}], "componentes": []}
+    assert len(M.jaccard_pares(df, um)) == 0
+    r = M.resumo(df, um)
+    assert r["n_pares"] == 0 and r["n_servicos"] == 1 and math.isnan(r["jaccard_mediana_com"])
+    zero = {"modulos": [], "componentes": []}
+    assert math.isnan(M.proporcao_servicos_dependentes(zero)) and M.componentes_universais(zero) == []
+
+
+def test_todos_os_pares_nan_sao_excluidos_e_contados():
+    df = M.preparar_commits(pd.DataFrame({
+        "sha": ["1"], "n_arquivos": [1], "servicos": [""], "componentes": ["k"], "outros_modulos": ""}))
+    mod = {"modulos": [{"nome": n, "dir": n, "tipo": "servico"} for n in "abc"], "componentes": []}
+    pares = M.jaccard_pares(df, mod)
+    validos, n_excl = M.pares_validos(pares)
+    assert len(pares) == 3 and len(validos) == 0 and n_excl == 3
+    r = M.resumo(df, mod)
+    assert r["n_pares_excluidos_nan"] == 3 and r["n_pares_com"] == r["n_pares_sem"] == 0

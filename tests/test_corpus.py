@@ -85,3 +85,14 @@ def test_componentes_para_classificar(tmp_path):
     lib = df.iloc[0]
     assert lib["abrangencia"] == 3 and lib["dependentes_diretos"] == "a;b"
     assert lib["pacotes_principais"] == "p (1)" and lib["classes_principais"] == "Util" and lib["classe"] == ""
+
+
+def test_proporcao_compartilhamento_duas_leituras_do_denominador():
+    f = pd.DataFrame({"i6": ["True", "True", "False", "False", "True"],
+                      "i7": ["True", "False", "True", "False", "True"]})
+    r = C.proporcao_compartilhamento(f).set_index("denominador")
+    todos, so_i6 = r.loc["examinados (I6 e I7 avaliados)"], r.loc["examinados que atendem I6"]
+    assert (todos.n_denominador, todos.n_i7, todos.proporcao) == (5, 3, 3 / 5)
+    assert (so_i6.n_denominador, so_i6.n_i7, so_i6.proporcao) == (3, 2, 2 / 3)
+    vazio = C.proporcao_compartilhamento(pd.DataFrame({"i6": [], "i7": []}))
+    assert vazio["proporcao"].isna().all()

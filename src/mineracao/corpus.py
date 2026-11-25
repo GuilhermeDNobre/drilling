@@ -54,6 +54,19 @@ def funil_resumo(triagem: pd.DataFrame, funil: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
+def proporcao_compartilhamento(funil: pd.DataFrame) -> pd.DataFrame:
+    """RQ1: proporção de sistemas com compartilhamento (I7) entre os examinados na etapa estática.
+    A coluna ``i7`` do funil é gravada para todo examinado, também para os reprovados em I6. Duas
+    leituras do denominador (decisão da equipe pendente, D-EST-6): todos os examinados, ou só os que
+    atendem I6 (>= 3 serviços; um sistema com < 3 serviços nem entra no escopo do estudo)."""
+    i6 = funil["i6"].astype(str).str.lower() == "true"
+    i7 = funil["i7"].astype(str).str.lower() == "true"
+    linhas = [("examinados (I6 e I7 avaliados)", len(funil), int(i7.sum())),
+              ("examinados que atendem I6", int(i6.sum()), int((i6 & i7).sum()))]
+    return pd.DataFrame([{"denominador": d, "n_denominador": n, "n_i7": k,
+                          "proporcao": (k / n) if n else float("nan")} for d, n, k in linhas])
+
+
 def tab_funil_tex(resumo: pd.DataFrame) -> str:
     resumo = resumo.assign(criterio=resumo["criterio"].str.replace("<", "$<$", regex=False))
     return tabela_tex(resumo, [("etapa", "Etapa", "t"), ("criterio", "Crit\\'erio / motivo", "t"), ("n", "n", "i")])
@@ -154,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     r = funil_resumo(triagem, funil)
     r.to_csv(out / "funil_resumo.csv", index=False)
     (out / "tab_funil.tex").write_text(tab_funil_tex(r), encoding="utf-8")
+    proporcao_compartilhamento(funil).to_csv(out / "rq1_proporcao_sistemas_compartilhamento.csv", index=False)
     c = corpus(funil, Path(a.modulos), Path(a.commits))
     c.to_csv(out / "corpus.csv", index=False)
     (out / "tab_corpus.tex").write_text(tab_corpus_tex(c), encoding="utf-8")
