@@ -14,8 +14,9 @@ Decisoes de projeto (detalhes em DECISOES.md):
   * Servico = modulo com evidencia de executavel (`main`, `@SpringBootApplication`, Dockerfile,
     docker-compose). Evidencia + nome de infraestrutura generica => `infra`.
   * Agregador (Maven packaging pom; Gradle sem codigo e com submodulos) => `outro`.
-  * Componente compartilhado = modulo nao-servico/nao-infra/nao-agregador com >= 2 servicos de
-    negocio como dependentes DIRETOS. Abrangencia = servicos de negocio que alcancam o modulo
+  * Componente compartilhado = modulo nao-servico/nao-infra/nao-agregador COM codigo-fonte
+    (.java/.kt/.groovy/.scala, sem testes; D-EQ-1) com >= 2 servicos de negocio como dependentes DIRETOS.
+    Sem codigo => campo `modulos_sem_codigo_compartilhados` (nao conta para I7). Abrangencia = servicos de negocio que alcancam o modulo
     direta ou transitivamente (por qualquer cadeia de modulos internos).
 
 Limitacoes do parser: ver `LIMITACOES` no fim das constantes.
@@ -59,6 +60,8 @@ INFRA_TOKENS = {
 RE_MAIN = re.compile(r"\bstatic\s+void\s+main\s*\(|\bfun\s+main\s*\(")
 RE_SPRING = re.compile(r"@SpringBootApplication\b")
 EXT_CODIGO = {".java", ".kt"}
+# D-EQ-1: extensoes que caracterizam "codigo-fonte" para um modulo ser componente compartilhado.
+EXT_FONTE = {".java", ".kt", ".groovy", ".scala"}
 
 
 # --------------------------------------------------------------------------- utilidades
@@ -110,6 +113,7 @@ class Modulo:
         self.tipo = "outro"
         self.evidencias: list[str] = []
         self.n_codigo = 0
+        self.n_fonte = 0              # D-EQ-1: arquivos-fonte (java/kt/groovy/scala), sem testes
         self.extra: dict = {}
 
 
@@ -478,6 +482,21 @@ def _evidencias_codigo(raiz: Path, podar: set[str]) -> tuple[list[str], int]:
     return sorted(ev), n
 
 
+def _contar_fonte(raiz: Path, podar: set[str]) -> int:
+    """D-EQ-1: numero de arquivos .java/.kt/.groovy/.scala no diretorio do modulo (sem os submodulos),
+    excluindo testes (`src/<x>` com "test" no nome, ex. test, integrationTest, testFixtures)."""
+    n = 0
+    for atual, dirs, files in _walk(raiz, podar):
+        partes = Path(atual).relative_to(raiz).parts
+        if "src" in partes:
+            i = partes.index("src")
+            if i + 1 < len(partes) and "test" in partes[i + 1].lower():
+                dirs[:] = []
+                continue
+        n += sum(1 for f in files if Path(f).suffix in EXT_FONTE)
+    return n
+
+
 def _tem_dockerfile(d: Path) -> bool:
     cand = [d, d / "docker", d / "src" / "main" / "docker"]
     for c in cand:
@@ -580,6 +599,7 @@ def analisar(repo_dir: Path, repo: str) -> dict:
         d = (repo_dir / m.dir).resolve()
         podar = dirs_abs - {str(d)}
         ev, m.n_codigo = _evidencias_codigo(d, podar)
+        m.n_fonte = _contar_fonte(d, podar)
         filhos = any(o is not m and o.build == m.build and o.dir != m.dir
                      and (m.dir == "." or o.dir.startswith(m.dir + "/")) for o in mods)
         if m.build == "gradle" and m.n_codigo == 0 and filhos:
@@ -624,7 +644,7 @@ def analisar(repo_dir: Path, repo: str) -> dict:
     servicos = [m for m in mods if m.tipo == "servico"]
     alc = {s.id: alcance(s.id) for s in servicos}
 
-    componentes, transitivos = [], []
+    componentes, transitivos, sem_codigo = [], [], []
     for m in mods:
         if m.tipo != "candidato":
             continue
@@ -633,7 +653,11 @@ def analisar(repo_dir: Path, repo: str) -> dict:
         reg = {"nome": m.nome, "dir": m.dir, "dependentes_diretos": diretos,
                "dependentes_total": total, "abrangencia": len(total),
                "abrangencia_direta": len(diretos)}
-        if len(diretos) >= 2:
+        if len(diretos) >= 2 and m.n_fonte == 0:
+            # D-EQ-1: modulo sem codigo-fonte (ex.: *-api-spec) nao e componente compartilhado.
+            m.extra["papel"] = "sem_codigo"
+            sem_codigo.append(reg)
+        elif len(diretos) >= 2:
             m.tipo = "componente"
             componentes.append(reg)
         elif len(total) >= 2:
@@ -646,6 +670,7 @@ def analisar(repo_dir: Path, repo: str) -> dict:
             m.tipo = "outro"
     componentes.sort(key=lambda c: (-c["abrangencia"], c["nome"]))
     transitivos.sort(key=lambda c: (-c["abrangencia"], c["nome"]))
+    sem_codigo.sort(key=lambda c: (-c["abrangencia"], c["nome"]))
 
     dependentes_algum = set()
     for c in componentes:
@@ -678,6 +703,7 @@ def analisar(repo_dir: Path, repo: str) -> dict:
         "modulos": modulos_json,
         "componentes": componentes,
         "componentes_transitivos": transitivos,
+        "modulos_sem_codigo_compartilhados": sem_codigo,
         "n_servicos": n_serv,
         "i6": n_serv >= 3,
         "i7": len(componentes) >= 1,

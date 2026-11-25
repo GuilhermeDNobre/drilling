@@ -259,3 +259,69 @@ def test_cli_grava_json(tmp_path):
     assert main([str(tmp_path / "repo"), "o/r", str(saida)]) == 0
     d = json.loads(saida.read_text(encoding="utf-8"))
     assert d["repo"] == "o/r" and d["n_servicos"] == 1 and d["i6"] is False
+
+
+# ------------------------------------------------------------------ D-EQ-1 (modulo sem codigo)
+def _sistema_com_spec(tmp_path, spec_files, lib=True):
+    """Servicos a,b,c dependem de 'spec' (arquivos dados) e, opcionalmente, de 'lib' (com codigo)."""
+    G = "g"
+    w(tmp_path, "pom.xml", pom("root", G, packaging="pom", modules=["a", "b", "c", "spec", "lib"]))
+    w(tmp_path, "spec/pom.xml", pom("spec", G))
+    for rel, txt in spec_files.items():
+        w(tmp_path, f"spec/{rel}", txt)
+    w(tmp_path, "lib/pom.xml", pom("lib", G))
+    if lib:
+        w(tmp_path, "lib/src/main/java/L.java", LIB)
+    for n in "abc":
+        deps = [(G, "spec")] + ([(G, "lib")] if lib else [])
+        w(tmp_path, f"{n}/pom.xml", pom(n, G, deps=deps))
+        w(tmp_path, f"{n}/src/main/java/A.java", MAIN)
+    return analisar(tmp_path, "o/r")
+
+
+def test_deq1_modulo_sem_codigo_nao_e_componente(tmp_path):
+    r = _sistema_com_spec(tmp_path, {"src/main/resources/api.yaml": "openapi: 3.0.0\n"})
+    assert [c["nome"] for c in r["componentes"]] == ["lib"]
+    assert [c["nome"] for c in r["modulos_sem_codigo_compartilhados"]] == ["spec"]
+    sem = r["modulos_sem_codigo_compartilhados"][0]
+    assert sem["abrangencia"] == 3 and sem["dependentes_diretos"] == ["a", "b", "c"]
+    assert tipos(r)["spec"] == "outro" and tipos(r)["lib"] == "componente"
+    assert r["i7"] and r["proporcao_servicos_dependentes"] == 1.0
+
+
+def test_deq1_so_modulo_sem_codigo_reprova_i7(tmp_path):
+    r = _sistema_com_spec(tmp_path, {"api.yaml": "x: 1\n"}, lib=False)
+    # 'lib' sem codigo e sem dependentes diretos; 'spec' sem codigo compartilhado por 3 servicos
+    assert r["n_servicos"] == 3 and r["i6"]
+    assert r["componentes"] == [] and not r["i7"]
+    assert [c["nome"] for c in r["modulos_sem_codigo_compartilhados"]] == ["spec"]
+    assert r["proporcao_servicos_dependentes"] == 0.0
+
+
+def test_deq1_codigo_apenas_em_testes_conta_como_sem_codigo(tmp_path):
+    r = _sistema_com_spec(tmp_path, {"src/test/java/T.java": LIB,
+                                     "src/integrationTest/java/I.java": LIB}, lib=False)
+    assert not r["i7"] and [c["nome"] for c in r["modulos_sem_codigo_compartilhados"]] == ["spec"]
+
+
+def test_deq1_kotlin_groovy_scala_contam_como_codigo(tmp_path):
+    for i, (ext, rel) in enumerate([("kt", "src/main/kotlin/K.kt"), ("groovy", "src/main/groovy/G.groovy"),
+                                    ("scala", "src/main/scala/S.scala")]):
+        base = tmp_path / ext
+        r = _sistema_com_spec(base, {rel: "// codigo\n"}, lib=False)
+        assert [c["nome"] for c in r["componentes"]] == ["spec"], ext
+        assert r["modulos_sem_codigo_compartilhados"] == [] and r["i7"]
+
+
+def test_deq1_gradle_modulo_sem_codigo(tmp_path):
+    w(tmp_path, "settings.gradle", "include 'a', 'b', 'c', 'spec', 'core'\n")
+    w(tmp_path, "spec/build.gradle", "")
+    w(tmp_path, "core/build.gradle", "")
+    w(tmp_path, "core/src/main/java/C.java", LIB)
+    for n in "abc":
+        w(tmp_path, f"{n}/build.gradle",
+          "dependencies {\n  implementation project(':spec')\n  implementation project(':core')\n}\n")
+        w(tmp_path, f"{n}/src/main/java/A.java", MAIN)
+    r = analisar(tmp_path, "o/r")
+    assert [c["nome"] for c in r["componentes"]] == ["core"]
+    assert [c["nome"] for c in r["modulos_sem_codigo_compartilhados"]] == ["spec"]

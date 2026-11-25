@@ -143,3 +143,45 @@ def test_resumo():
     assert r["n_pares_com"] == 2 and r["n_pares_sem"] == 7
     assert r["jaccard_mediana_com"] == pytest.approx((1 / 3 + 2 / 7) / 2)
     assert r["jaccard_mediana_sem"] == 0
+
+
+# ---------------------------------------------------------------- D-EQ-2 (componentes universais)
+
+def modulos_com_universal() -> dict:
+    """Como `modulos_sinteticos`, mais 'util' que abrange os 5 serviços (universal)."""
+    m = modulos_sinteticos()
+    m["componentes"] = m["componentes"] + [
+        {"nome": "util", "dir": "util", "dependentes_diretos": list("abcde"),
+         "dependentes_total": list("abcde"), "abrangencia": 5, "abrangencia_direta": 5}]
+    m["modulos"] = m["modulos"] + [{"nome": "util", "dir": "util", "tipo": "componente"}]
+    return m
+
+
+def test_deq2_componentes_universais():
+    assert M.componentes_universais(modulos_sinteticos()) == []
+    assert M.componentes_universais(modulos_com_universal()) == ["util"]
+    m = modulos_com_universal()
+    m["componentes"][2]["dependentes_total"] = list("abcd")  # 'e' fora: deixa de ser universal
+    assert M.componentes_universais(m) == []
+    assert M.componentes_universais({"modulos": [], "componentes": []}) == []
+
+
+def test_deq2_flag_ignora_universais_e_literal_considera_todos():
+    pares = M.jaccard_pares(commits_sinteticos(), modulos_com_universal())
+    nova = {(r.a, r.b) for r in pares.itertuples() if r.compartilha_componente}
+    literal = {(r.a, r.b) for r in pares.itertuples() if r.compartilha_componente_literal}
+    assert nova == {("a", "b"), ("b", "c")}     # igual ao caso sem 'util'
+    assert len(literal) == 10                   # util cobre todos os pares
+    assert nova < literal
+
+
+def test_deq2_resumo_conta_universais_e_reporta_as_duas_regras():
+    r = M.resumo(commits_sinteticos(), modulos_com_universal())
+    assert r["n_componentes_universais"] == 1 and r["componentes_universais"] == "util"
+    assert (r["n_pares_com"], r["n_pares_sem"]) == (2, 7)
+    assert (r["n_pares_com_literal"], r["n_pares_sem_literal"]) == (9, 0)
+    assert r["jaccard_mediana_com"] == pytest.approx((1 / 3 + 2 / 7) / 2)
+    assert math.isnan(r["jaccard_mediana_sem_literal"])
+    # sem universais, as duas regras coincidem
+    r0 = M.resumo(commits_sinteticos(), modulos_sinteticos())
+    assert r0["n_componentes_universais"] == 0 and r0["n_pares_com"] == r0["n_pares_com_literal"]

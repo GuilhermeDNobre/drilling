@@ -5,7 +5,8 @@ Convenções:
 - "Serviço" = módulo com ``tipo == "servico"`` em ``modulos["modulos"]`` (infra fica de fora).
 - "Total de commits" = todas as linhas do CSV (inclusive as que não tocam nenhum módulo).
 - ``dependentes_total`` (direta + transitiva) é usado para decidir se um serviço depende de um
-  componente, tanto na flag ``compartilha_componente`` quanto na propagação e na parcela
+  componente (na flag ``compartilha_componente`` só para componentes NÃO universais, D-EQ-2; a
+  regra literal fica em ``compartilha_componente_literal``), e também na propagação e na parcela
   multisserviço que toca componente (a abrangência, RQ1/RQ3, também é direta + transitiva).
 """
 from __future__ import annotations
@@ -73,6 +74,15 @@ def proporcao_servicos_dependentes(modulos: dict) -> float:
 
 # ---------------------------------------------------------------- RQ2
 
+def componentes_universais(modulos: dict) -> list[str]:
+    """D-EQ-2: componentes cuja abrangência total (``dependentes_total``) cobre TODOS os serviços de
+    negócio do sistema; não discriminam pares de serviços."""
+    servicos = frozenset(nomes_servicos(modulos))
+    if not servicos:
+        return []
+    return sorted(n for n, s in _dependentes_total(modulos).items() if servicos <= s)
+
+
 def _compartilha(a: str, b: str, dep: dict[str, frozenset]) -> bool:
     return any(a in s and b in s for s in dep.values())
 
@@ -80,12 +90,16 @@ def _compartilha(a: str, b: str, dep: dict[str, frozenset]) -> bool:
 def jaccard_pares(commits: pd.DataFrame, modulos: dict) -> pd.DataFrame:
     """Jaccard de co-mudança para TODOS os pares de serviços (a < b), inclusive os com 0 commits
     em comum. Pares com |A∪B| = 0 recebem ``jaccard = NaN`` (use ``pares_validos`` para excluí-los
-    e obter a contagem). Colunas: a, b, n_a, n_b, n_ab, n_uniao, jaccard, compartilha_componente.
-    ``commits`` deve ter ``set_servicos`` (ver ``preparar_commits``)."""
+    e obter a contagem). Colunas: a, b, n_a, n_b, n_ab, n_uniao, jaccard, compartilha_componente,
+    compartilha_componente_literal. ``compartilha_componente`` (D-EQ-2, usada no teste) ignora
+    componentes universais; ``..._literal`` considera todos. ``commits`` deve ter ``set_servicos``
+    (ver ``preparar_commits``)."""
     if "set_servicos" not in commits:
         commits = preparar_commits(commits)
     servicos = nomes_servicos(modulos)
     dep = _dependentes_total(modulos)
+    univ = set(componentes_universais(modulos))
+    dep_nao_univ = {n: s for n, s in dep.items() if n not in univ}
     conj = list(commits["set_servicos"])
     cont = {s: sum(1 for c in conj if s in c) for s in servicos}
     linhas = []
@@ -95,10 +109,11 @@ def jaccard_pares(commits: pd.DataFrame, modulos: dict) -> pd.DataFrame:
         linhas.append({
             "a": a, "b": b, "n_a": cont[a], "n_b": cont[b], "n_ab": n_ab, "n_uniao": uniao,
             "jaccard": (n_ab / uniao) if uniao > 0 else float("nan"),
-            "compartilha_componente": _compartilha(a, b, dep),
+            "compartilha_componente": _compartilha(a, b, dep_nao_univ),
+            "compartilha_componente_literal": _compartilha(a, b, dep),
         })
     return pd.DataFrame(linhas, columns=["a", "b", "n_a", "n_b", "n_ab", "n_uniao", "jaccard",
-                                         "compartilha_componente"])
+                                         "compartilha_componente", "compartilha_componente_literal"])
 
 
 def pares_validos(pares: pd.DataFrame) -> tuple[pd.DataFrame, int]:
@@ -189,6 +204,9 @@ def resumo(commits: pd.DataFrame, modulos: dict) -> dict:
     tp = parcela_multisservico_toca_componente(commits, modulos)
     com = validos.loc[validos["compartilha_componente"], "jaccard"]
     sem = validos.loc[~validos["compartilha_componente"], "jaccard"]
+    com_l = validos.loc[validos["compartilha_componente_literal"], "jaccard"]
+    sem_l = validos.loc[~validos["compartilha_componente_literal"], "jaccard"]
+    univ = componentes_universais(modulos)
     return {
         "n_commits": len(commits),
         "n_servicos": len(nomes_servicos(modulos)),
@@ -199,5 +217,9 @@ def resumo(commits: pd.DataFrame, modulos: dict) -> dict:
         "jaccard_mediana_com": float(com.median()) if len(com) else float("nan"),
         "jaccard_mediana_sem": float(sem.median()) if len(sem) else float("nan"),
         "n_pares_com": int(len(com)), "n_pares_sem": int(len(sem)),
+        "jaccard_mediana_com_literal": float(com_l.median()) if len(com_l) else float("nan"),
+        "jaccard_mediana_sem_literal": float(sem_l.median()) if len(sem_l) else float("nan"),
+        "n_pares_com_literal": int(len(com_l)), "n_pares_sem_literal": int(len(sem_l)),
+        "n_componentes_universais": len(univ), "componentes_universais": ";".join(univ),
         "prop_servicos_dependentes": proporcao_servicos_dependentes(modulos),
     }

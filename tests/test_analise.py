@@ -188,3 +188,35 @@ def test_executar_com_classes_e_provisorio_ignorado(tmp_path):
     assert (out / "rq3_kruskal.csv").exists()
     r2 = A.executar(md, cd, tmp_path / "res2", cls, ["provisorio__x"])
     assert len(r2["resumo"]) == 1
+
+
+# ------------------------------------------------------------- D-EQ-2
+
+def test_deq2_mwu_usa_flag_nova_e_literal_fica_descritiva():
+    from test_metricas import modulos_com_universal
+    r = A.analisar_rq2(commits_sinteticos(), modulos_com_universal()).set_index("variante")
+    o = r.loc["original"]
+    # igual ao caso sem componente universal: a flag nova nao muda o teste
+    base = A.analisar_rq2(commits_sinteticos(), modulos_sinteticos()).set_index("variante").loc["original"]
+    assert (o.n_com, o.n_sem) == (2, 7) and o.p == pytest.approx(base.p)
+    # regra literal: todos os pares compartilham -> grupo 'sem' vazio, so descritivo (sem p-valor)
+    assert (o.n_com_literal, o.n_sem_literal) == (9, 0)
+    assert math.isnan(o.cliff_delta_literal) and math.isnan(o.mediana_sem_literal)
+    assert o.n_componentes_universais == 1
+
+
+def test_deq2_universal_deixa_grupo_com_n_menor_que_2_descritivo():
+    from test_metricas import modulos_com_universal
+    m = modulos_com_universal()
+    m["componentes"] = [c for c in m["componentes"] if c["nome"] == "util"]  # so o universal
+    r = A.analisar_rq2(commits_sinteticos(), m)
+    assert (r["n_com"] == 0).all() and r["p"].isna().all() and r["so_descritivo"].all()
+
+
+def test_deq2_resumo_sistemas_traz_contagem_de_universais(tmp_path):
+    from test_metricas import modulos_com_universal
+    md, cd = _monta(tmp_path)
+    (md / "o__r.json").write_text(json.dumps(modulos_com_universal()), encoding="utf-8")
+    r = A.executar(md, cd, tmp_path / "res", tmp_path / "nao.csv", [])
+    row = r["resumo"].iloc[0]
+    assert row.n_componentes_universais == 1 and row.n_pares_com_literal == 9

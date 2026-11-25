@@ -8,7 +8,8 @@ Sem argumentos de sistema, analisa todo ``<stem>.json`` de ``modulos-dir`` que t
 ``<stem>.csv`` em ``commits-dir``, exceto stems iniciados por ``provisorio__`` (só se nomeados).
 
 Decisões estatísticas (ver DECISOES.md):
-- RQ2: Mann-Whitney U bilateral, pares com x sem componente em comum, alfa = 0,05.
+- RQ2: Mann-Whitney U bilateral, pares com x sem componente em comum, alfa = 0,05. A flag
+  ``compartilha_componente`` ignora componentes universais (D-EQ-2); a regra literal é só descritiva.
   Família de Holm POR SISTEMA = {análise original, análise de sensibilidade (sem commits > P95)}.
   Testes sem p-valor (grupo com n < 2) ficam fora da família; ficam só descritivos.
 - Delta de Cliff positivo = pares COM componente tendem a ter Jaccard maior.
@@ -105,6 +106,14 @@ def analisar_rq2(commits: pd.DataFrame, modulos: dict) -> pd.DataFrame:
         com = validos.loc[validos["compartilha_componente"], "jaccard"]
         sem = validos.loc[~validos["compartilha_componente"], "jaccard"]
         r = mann_whitney(com, sem)
+        # D-EQ-2: regra literal (todos os componentes) reportada só descritivamente, sem p-valor.
+        com_l = validos.loc[validos["compartilha_componente_literal"], "jaccard"]
+        sem_l = validos.loc[~validos["compartilha_componente_literal"], "jaccard"]
+        r.update({"n_com_literal": len(com_l), "n_sem_literal": len(sem_l),
+                  "mediana_com_literal": float(com_l.median()) if len(com_l) else np.nan,
+                  "mediana_sem_literal": float(sem_l.median()) if len(sem_l) else np.nan,
+                  "cliff_delta_literal": cliffs_delta(com_l, sem_l),
+                  "n_componentes_universais": len(M.componentes_universais(modulos))})
         r.update({"variante": nome, "n_commits": len(df), "limite_p95": limite if nome != "original" else np.nan,
                   "n_pares_excluidos_nan": n_excl})
         linhas.append(r)
@@ -303,7 +312,10 @@ def executar(modulos_dir, commits_dir, out, classes_csv, sistemas: list[str]) ->
         ("prop_multisservico", "Prop. multiserv.", "n"),
         ("parcela_multi_toca_componente", "Multi com comp.", "n"),
         ("jaccard_mediana_com", "Jaccard med. com", "n"),
-        ("jaccard_mediana_sem", "Jaccard med. sem", "n")]), encoding="utf-8")
+        ("jaccard_mediana_sem", "Jaccard med. sem", "n"),
+        ("jaccard_mediana_com_literal", "com (lit.)", "n"),
+        ("jaccard_mediana_sem_literal", "sem (lit.)", "n"),
+        ("n_componentes_universais", "Univ.", "i")]), encoding="utf-8")
     (out / "tab_rq2_testes.tex").write_text(tabela_tex(rq2, [
         ("repo", "Sistema", "t"), ("variante", "Variante", "t"), ("n_com", "$n_{com}$", "i"),
         ("n_sem", "$n_{sem}$", "i"), ("U", "$U$", "n"), ("p", "$p$", "p"),
