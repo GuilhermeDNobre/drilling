@@ -4,6 +4,7 @@ commits (formato de ``data/commits/*.csv``) e o dict lido de ``data/modulos/*.js
 Convenções:
 - "Serviço" = módulo com ``tipo == "servico"`` em ``modulos["modulos"]`` (infra fica de fora).
 - "Total de commits" = todas as linhas do CSV (inclusive as que não tocam nenhum módulo).
+- "Commit mapeado" (D-EQ-3) = toca ao menos um módulo de build (serviço, componente ou outro).
 - ``dependentes_total`` (direta + transitiva) é usado para decidir se um serviço depende de um
   componente (na flag ``compartilha_componente`` só para componentes NÃO universais, D-EQ-2; a
   regra literal fica em ``compartilha_componente_literal``), e também na propagação e na parcela
@@ -134,6 +135,51 @@ def proporcao_multisservico(commits: pd.DataFrame) -> float:
     return float((commits["set_servicos"].map(len) >= 2).mean())
 
 
+def _com_conjuntos(commits: pd.DataFrame) -> pd.DataFrame:
+    return commits if "set_servicos" in commits else preparar_commits(commits)
+
+
+def mascara_mapeados(commits: pd.DataFrame) -> pd.Series:
+    """D-EQ-3: True para o commit que toca ao menos um módulo de build (serviço, componente ou
+    outro módulo). Commit que só altera arquivos fora de qualquer módulo é "não mapeado"."""
+    commits = _com_conjuntos(commits)
+    return pd.Series([bool(s or c or o) for s, c, o in
+                      zip(commits["set_servicos"], commits["set_componentes"], commits["set_outros_modulos"])],
+                     index=commits.index, dtype=bool)
+
+
+def commits_mapeados(commits: pd.DataFrame) -> pd.DataFrame:
+    commits = _com_conjuntos(commits)
+    return commits[mascara_mapeados(commits)]
+
+
+def cobertura_mapeamento(commits: pd.DataFrame) -> float:
+    """D-EQ-3: commits que tocam ao menos um módulo / total de commits (sem merge). NaN se vazio."""
+    commits = _com_conjuntos(commits)
+    if len(commits) == 0:
+        return float("nan")
+    return float(mascara_mapeados(commits).mean())
+
+
+def proporcao_multisservico_mapeados(commits: pd.DataFrame) -> float:
+    """D-EQ-3: commits com >= 2 serviços / commits mapeados. NaN se nenhum commit é mapeado.
+    ``proporcao_multisservico`` (sobre o total) continua existindo."""
+    mapeados = commits_mapeados(commits)
+    if len(mapeados) == 0:
+        return float("nan")
+    return float((mapeados["set_servicos"].map(len) >= 2).mean())
+
+
+def data_primeiro_commit_mapeado(commits: pd.DataFrame) -> str:
+    """D-EQ-3: data (ISO 8601, UTC) do commit mapeado mais antigo; "" se não houver commit mapeado
+    ou coluna ``data``. As datas são comparadas como instantes (fusos diferentes no CSV)."""
+    mapeados = commits_mapeados(commits)
+    if len(mapeados) == 0 or "data" not in mapeados:
+        return ""
+    datas = pd.to_datetime(mapeados["data"], utc=True, errors="coerce").dropna()
+    return datas.min().isoformat() if len(datas) else ""
+
+
 def parcela_multisservico_toca_componente(commits: pd.DataFrame, modulos: dict) -> dict:
     """Interpretação adotada: um commit multisserviço (>= 2 serviços) "toca componente" se altera
     ao menos um componente C tal que >= 2 dos serviços alterados no mesmo commit dependem de C
@@ -184,7 +230,8 @@ def taxa_propagacao(commits: pd.DataFrame, modulos: dict) -> pd.DataFrame:
 # ---------------------------------------------------------------- sensibilidade
 
 def p95_arquivos(commits: pd.DataFrame) -> float:
-    """Percentil 95 de ``n_arquivos`` (interpolação linear, ``numpy.percentile`` padrão)."""
+    """Percentil 95 de ``n_arquivos`` (interpolação linear, ``numpy.percentile`` padrão) sobre as
+    linhas recebidas. Na sensibilidade usa-se só os commits MAPEADOS (``filtrar_p95``, D-EQ-3)."""
     n = pd.to_numeric(commits["n_arquivos"], errors="raise").astype(float)
     if n.isna().any():  # NaN faria "n_arquivos <= P95" descartar todos os commits em silêncio
         raise ValueError("n_arquivos com valores vazios: não é possível calcular o P95")
@@ -192,10 +239,14 @@ def p95_arquivos(commits: pd.DataFrame) -> float:
 
 
 def filtrar_p95(commits: pd.DataFrame) -> tuple[pd.DataFrame, float]:
-    """Remove commits com n_arquivos > P95 do sistema. Devolve (df filtrado, limite P95)."""
-    if len(commits) == 0:
-        return commits.copy(), float("nan")
-    limite = p95_arquivos(commits)
+    """D-EQ-3: o limite P95 de ``n_arquivos`` é calculado sobre os commits MAPEADOS (os que tocam
+    algum módulo); depois remove-se de TODOS os commits do sistema os com n_arquivos > limite.
+    Devolve (df filtrado, limite). Sem commit mapeado: limite NaN e nada é removido."""
+    commits = _com_conjuntos(commits)
+    mapeados = commits_mapeados(commits)
+    if len(mapeados) == 0:
+        return commits.copy().reset_index(drop=True), float("nan")
+    limite = p95_arquivos(mapeados)
     return commits[commits["n_arquivos"] <= limite].reset_index(drop=True), limite
 
 
@@ -218,6 +269,10 @@ def resumo(commits: pd.DataFrame, modulos: dict) -> dict:
         "n_servicos": len(nomes_servicos(modulos)),
         "n_pares": len(pares), "n_pares_excluidos_nan": n_excl,
         "prop_multisservico": proporcao_multisservico(commits),
+        "cobertura_mapeamento": cobertura_mapeamento(commits),
+        "n_commits_mapeados": int(mascara_mapeados(commits).sum()),
+        "data_primeiro_commit_mapeado": data_primeiro_commit_mapeado(commits),
+        "prop_multisservico_mapeados": proporcao_multisservico_mapeados(commits),
         "n_multisservico": tp["n_multi"],
         "parcela_multi_toca_componente": tp["parcela"],
         "jaccard_mediana_com": float(com.median()) if len(com) else float("nan"),

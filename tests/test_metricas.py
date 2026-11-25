@@ -122,9 +122,10 @@ def test_abrangencia_e_proporcao_dependentes():
 
 def test_p95_e_filtro():
     c = commits_sinteticos()
-    assert M.p95_arquivos(c) == pytest.approx(6.7)  # interpolação linear entre 4 e 10
+    assert M.p95_arquivos(c) == pytest.approx(6.7)  # sobre todas as linhas: entre 4 e 10
     f, lim = M.filtrar_p95(c)
-    assert lim == pytest.approx(6.7) and len(f) == 11 and (f.n_arquivos <= lim).all()
+    # D-EQ-3: P95 só sobre os 11 commits mapeados (1,1,1,1,2,2,2,2,3,4,10): interpolação 4 -> 10
+    assert lim == pytest.approx(7.0) and len(f) == 11 and (f.n_arquivos <= lim).all()
     assert "a;b;c" not in set(f.servicos)  # commit de 10 arquivos removido
 
 
@@ -238,3 +239,66 @@ def test_todos_os_pares_nan_sao_excluidos_e_contados():
     assert len(pares) == 3 and len(validos) == 0 and n_excl == 3
     r = M.resumo(df, mod)
     assert r["n_pares_excluidos_nan"] == 3 and r["n_pares_com"] == r["n_pares_sem"] == 0
+
+
+# ------------------------------------------------- D-EQ-3 (cobertura do mapeamento, P95 sobre mapeados)
+
+def test_deq3_cobertura_e_mapeados_com_commit_sem_modulo():
+    c = commits_sinteticos()  # 12 commits; só o 6o ("", "", "") não toca nenhum módulo
+    assert M.mascara_mapeados(c).tolist() == [i != 5 for i in range(12)]
+    assert M.cobertura_mapeamento(c) == pytest.approx(11 / 12)
+    assert len(M.commits_mapeados(c)) == 11
+
+
+def test_deq3_commit_so_de_outros_modulos_conta_como_mapeado():
+    c = commits_sinteticos()
+    c.loc[5, "set_outros_modulos"] = frozenset({"gw"})  # infra/outro também é módulo de build
+    assert M.cobertura_mapeamento(c) == 1.0
+
+
+def test_deq3_prop_multisservico_mapeados_vs_original():
+    c = commits_sinteticos()
+    assert M.proporcao_multisservico(c) == pytest.approx(5 / 12)       # original: sobre o total
+    assert M.proporcao_multisservico_mapeados(c) == pytest.approx(5 / 11)
+
+
+def test_deq3_data_primeiro_commit_mapeado_ignora_nao_mapeados_e_compara_instantes():
+    c = commits_sinteticos()
+    c["data"] = ["2021-01-01T00:00:00+00:00"] * 12
+    c.loc[5, "data"] = "2015-01-01T00:00:00+00:00"      # commit antigo sem módulo: ignorado
+    c.loc[3, "data"] = "2019-06-01T01:00:00+02:00"      # = 2019-05-31T23:00Z, o mais antigo mapeado
+    c.loc[4, "data"] = "2019-06-01T00:30:00+00:00"
+    assert M.data_primeiro_commit_mapeado(c) == "2019-05-31T23:00:00+00:00"
+    assert M.data_primeiro_commit_mapeado(c.iloc[[5]]) == ""
+
+
+def test_deq3_p95_sobre_mapeados_ignora_lote_fora_de_modulos():
+    """Vários commits grandes fora de módulos não podem inflar o limite P95 da sensibilidade."""
+    base = commits_sinteticos()
+    ruido = pd.DataFrame({"sha": [f"f{i:039x}" for i in range(30)], "data": "2020-01-01T00:00:00+00:00",
+                          "autor_email": "x@y.z", "n_arquivos": 500, "servicos": "", "componentes": "",
+                          "outros_modulos": ""})
+    c = M.preparar_commits(pd.concat([base.drop(columns=[x for x in base if x.startswith("set_")]), ruido],
+                                     ignore_index=True))
+    assert M.p95_arquivos(c) == 500                     # P95 sobre tudo (regra antiga) seria 500
+    f, lim = M.filtrar_p95(c)
+    assert lim == pytest.approx(7.0)                    # sobre os 11 mapeados
+    assert len(f) == 11                                 # o commit de 10 arquivos e os 30 de 500 saem
+    assert M.cobertura_mapeamento(c) == pytest.approx(11 / 42)
+
+
+def test_deq3_sem_commit_mapeado_nada_e_removido_e_metricas_sao_nan():
+    c = commits_sinteticos().iloc[[5]].reset_index(drop=True)
+    f, lim = M.filtrar_p95(c)
+    assert math.isnan(lim) and len(f) == 1
+    assert M.cobertura_mapeamento(c) == 0.0
+    assert math.isnan(M.proporcao_multisservico_mapeados(c))
+    assert math.isnan(M.cobertura_mapeamento(c.iloc[0:0]))
+
+
+def test_deq3_resumo_traz_novas_metricas():
+    r = M.resumo(commits_sinteticos(), modulos_sinteticos())
+    assert r["cobertura_mapeamento"] == pytest.approx(11 / 12) and r["n_commits_mapeados"] == 11
+    assert r["prop_multisservico_mapeados"] == pytest.approx(5 / 11)
+    assert r["prop_multisservico"] == pytest.approx(5 / 12)
+    assert r["data_primeiro_commit_mapeado"] == "2020-01-01T00:00:00+00:00"

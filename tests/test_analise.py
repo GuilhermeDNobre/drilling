@@ -95,7 +95,7 @@ def test_analisar_rq2_sintetico():
     assert (o.n_com, o.n_sem) == (2, 7) and o.n_pares_excluidos_nan == 1
     assert o.cliff_delta == 1  # todo par com componente > todo par sem
     assert 0 < o.p < 1 and o.p_holm >= o.p
-    assert s.n_commits == 11 and s.limite_p95 == pytest.approx(6.7)
+    assert s.n_commits == 11 and s.limite_p95 == pytest.approx(7.0)  # P95 sobre mapeados (D-EQ-3)
     # família de Holm = {original, sensibilidade}, m = 2
     menor, maior = sorted([o.p, s.p])
     esperado = sorted([min(1.0, 2 * menor), min(1.0, max(2 * menor, maior))])
@@ -306,6 +306,40 @@ def test_deq2_resumo_sistemas_traz_contagem_de_universais(tmp_path):
     r = A.executar(md, cd, tmp_path / "res", tmp_path / "nao.csv", [])
     row = r["resumo"].iloc[0]
     assert row.n_componentes_universais == 1 and row.n_pares_com_literal == 9
+
+
+def test_deq3_resumo_csv_e_tex_trazem_cobertura_e_prop_mapeados(tmp_path):
+    md, cd = _monta(tmp_path)
+    out = tmp_path / "res"
+    r = A.executar(md, cd, out, tmp_path / "nao.csv", [])
+    row = r["resumo"].iloc[0]
+    assert row.cobertura_mapeamento == pytest.approx(11 / 12) and row.n_commits_mapeados == 11
+    assert row.prop_multisservico_mapeados == pytest.approx(5 / 11)
+    assert row.data_primeiro_commit_mapeado == "2020-01-01T00:00:00+00:00"
+    assert row.limite_p95 == pytest.approx(7.0)           # P95 sobre mapeados
+    assert row.sens_prop_multisservico_mapeados == pytest.approx(4 / 10)
+    csv = pd.read_csv(out / "resumo_sistemas.csv")
+    for c in ("cobertura_mapeamento", "n_commits_mapeados", "data_primeiro_commit_mapeado",
+              "prop_multisservico_mapeados"):
+        assert c in csv.columns
+    tex = (out / "tab_rq2_resumo.tex").read_text(encoding="utf-8")
+    assert "Cobertura" in tex and "Prop. multiserv. (mapeados)" in tex and "0{,}92" in tex
+
+
+def test_deq3_lote_fora_de_modulos_nao_muda_o_limite_da_sensibilidade_rq2():
+    """Commits fora de módulos com muitos arquivos não podem inflar o P95 (e, portanto, esconder o
+    efeito do filtro nos commits mapeados)."""
+    base = commits_sinteticos()
+    ruido = pd.DataFrame({"sha": [f"f{i:039x}" for i in range(30)], "data": "2020-01-01T00:00:00+00:00",
+                          "autor_email": "x", "n_arquivos": 500, "servicos": "", "componentes": "",
+                          "outros_modulos": ""})
+    c = M.preparar_commits(pd.concat([base.drop(columns=[x for x in base if x.startswith("set_")]), ruido],
+                                     ignore_index=True))
+    r = A.analisar_rq2(c, modulos_sinteticos()).set_index("variante")
+    assert r.loc["sensibilidade_p95", "limite_p95"] == pytest.approx(7.0)
+    # mesmos pares que a sensibilidade do sistema sem o ruído: o commit de 10 arquivos saiu
+    ref = A.analisar_rq2(base, modulos_sinteticos()).set_index("variante")
+    assert r.loc["sensibilidade_p95", "p"] == pytest.approx(ref.loc["sensibilidade_p95", "p"])
 
 
 # ------------------------------------------------------------- D-EST-6 e casos de borda

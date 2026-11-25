@@ -11,7 +11,8 @@ Decisões estatísticas (ver DECISOES.md):
 - RQ2: Mann-Whitney U bilateral, pares com x sem componente em comum, alfa = 0,05. A flag
   ``compartilha_componente`` ignora componentes universais (D-EQ-2); a regra literal é só descritiva.
   Família de Holm POR SISTEMA = {análise original, análise de sensibilidade (sem commits > P95)}.
-  Testes sem p-valor (grupo com n < 2) ficam fora da família; ficam só descritivos.
+  A sensibilidade remove commits com n_arquivos > P95, com o P95 calculado sobre os commits MAPEADOS
+  (tocam algum módulo; D-EQ-3). Testes sem p-valor (grupo com n < 2) ficam fora da família; ficam só descritivos.
 - Delta de Cliff positivo = pares COM componente tendem a ter Jaccard maior.
 - RQ3: Spearman(abrangência, taxa) por sistema: p-valor só com n >= 5 componentes com taxa definida
   e ambas as variáveis não constantes (``SPEARMAN_N_MIN``); abaixo disso (n = 3 ou 4) reporta-se só
@@ -106,7 +107,8 @@ def mann_whitney(com, sem) -> dict:
 # ---------------------------------------------------------------- por sistema
 
 def analisar_rq2(commits: pd.DataFrame, modulos: dict) -> pd.DataFrame:
-    """Linhas ``variante`` in {original, sensibilidade_p95} com MWU, Cliff e p ajustado (Holm)."""
+    """Linhas ``variante`` in {original, sensibilidade_p95} com MWU, Cliff e p ajustado (Holm). O P95
+    da sensibilidade é calculado sobre os commits mapeados (D-EQ-3)."""
     filtrado, limite = M.filtrar_p95(commits)
     linhas = []
     for nome, df in (("original", commits), ("sensibilidade_p95", filtrado)):
@@ -314,6 +316,7 @@ def analisar_sistema(stem: str, modulos_dir: Path, commits_dir: Path, out: Path,
     res_s = M.resumo(filtrado, modulos)
     resumo.update({"limite_p95": limite,
                    "sens_prop_multisservico": res_s["prop_multisservico"],
+                   "sens_prop_multisservico_mapeados": res_s["prop_multisservico_mapeados"],
                    "sens_parcela_multi_toca_componente": res_s["parcela_multi_toca_componente"],
                    "sens_jaccard_mediana_com": res_s["jaccard_mediana_com"],
                    "sens_jaccard_mediana_sem": res_s["jaccard_mediana_sem"]})
@@ -386,7 +389,9 @@ def executar(modulos_dir, commits_dir, out, classes_csv, sistemas: list[str]) ->
         ("prop_servicos_dependentes", "Prop. dep.", "n")]), encoding="utf-8")
     (out / "tab_rq2_resumo.tex").write_text(tabela_tex(resumo, [
         ("repo", "Sistema", "t"), ("n_commits", "Commits", "i"),
+        ("cobertura_mapeamento", "Cobertura", "n"),
         ("prop_multisservico", "Prop. multiserv.", "n"),
+        ("prop_multisservico_mapeados", "Prop. multiserv. (mapeados)", "n"),
         ("parcela_multi_toca_componente", "Multi com comp.", "n"),
         ("jaccard_mediana_com", "Jaccard med. com", "n"),
         ("jaccard_mediana_sem", "Jaccard med. sem", "n"),
