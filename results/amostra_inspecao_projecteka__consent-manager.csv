@@ -1,0 +1,13 @@
+sha,data,n_arquivos,servicos,componentes,url,reflete_dependencia_real,observacao
+57726148fb92dea7c98a31bff9336477a378054d,2020-08-25T13:40:59+05:30,51,consent;user,commons,https://github.com/projecteka/consent-manager/commit/57726148fb92dea7c98a31bff9336477a378054d,,
+03419874139e2af293ee66203731c41b36350413,2020-08-31T16:02:02+05:30,71,consent;dataflow,,https://github.com/projecteka/consent-manager/commit/03419874139e2af293ee66203731c41b36350413,,
+b23392e2120cc2ed25e0409b7c6b7446f6b26200,2020-09-22T12:42:44+05:30,5,consent;user,commons,https://github.com/projecteka/consent-manager/commit/b23392e2120cc2ed25e0409b7c6b7446f6b26200,,
+0634d29b2d5c162db49c88625f6b4662e0c09178,2020-08-21T12:37:31+05:30,132,consent;user,commons,https://github.com/projecteka/consent-manager/commit/0634d29b2d5c162db49c88625f6b4662e0c09178,,
+a84906f4a4aac6cd84e5446425f6f7c27a2c587a,2020-08-31T15:31:51+05:30,134,consent;user,,https://github.com/projecteka/consent-manager/commit/a84906f4a4aac6cd84e5446425f6f7c27a2c587a,,
+03d60c4a7101ed4624b25c4a58edfbd38765adb6,2020-08-30T12:36:18+05:30,6,consent;dataflow;user,commons,https://github.com/projecteka/consent-manager/commit/03d60c4a7101ed4624b25c4a58edfbd38765adb6,,
+8d2e1a8839fde0805ed4d3f167c4652744cea9bd,2020-09-02T17:57:38+05:30,16,consent;dataflow,commons,https://github.com/projecteka/consent-manager/commit/8d2e1a8839fde0805ed4d3f167c4652744cea9bd,,
+eaa2c48a2a1c2314b39dd882cea477ca12fa295a,2020-08-29T23:51:57+05:30,6,consent;dataflow;user,,https://github.com/projecteka/consent-manager/commit/eaa2c48a2a1c2314b39dd882cea477ca12fa295a,,
+cf34ff3bd6398dd564ba0e79cd2b7d479eba95c0,2020-08-29T12:50:07+05:30,81,consent;dataflow;user,commons,https://github.com/projecteka/consent-manager/commit/cf34ff3bd6398dd564ba0e79cd2b7d479eba95c0,,
+65cdc6efd579b1c0c494e57f7ddb6121395f580e,2020-09-04T15:43:05+05:30,37,consent;dataflow;user,commons,https://github.com/projecteka/consent-manager/commit/65cdc6efd579b1c0c494e57f7ddb6121395f580e,,
+e617098899e6b7bbf31b532dfd7f80b466e32f4f,2020-09-17T11:34:52+05:30,11,consent;user,,https://github.com/projecteka/consent-manager/commit/e617098899e6b7bbf31b532dfd7f80b466e32f4f,,
+6ad2b6bb92da770772483870a0a80935c043b808,2020-08-27T16:09:18+05:30,5,consent;user,,https://github.com/projecteka/consent-manager/commit/6ad2b6bb92da770772483870a0a80935c043b808,,

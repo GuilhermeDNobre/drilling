@@ -1,0 +1,4 @@
+a,b,n_a,n_b,n_ab,n_uniao,jaccard,compartilha_componente,compartilha_componente_literal
+consent,dataflow,28,8,6,30,0.2,False,True
+consent,user,28,10,10,28,0.35714285714285715,False,True
+dataflow,user,8,10,4,14,0.2857142857142857,False,True

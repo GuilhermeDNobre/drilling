@@ -1,0 +1,4 @@
+a,b,n_a,n_b,n_ab,n_uniao,jaccard,compartilha_componente,compartilha_componente_literal
+bestseller-fashion,bestseller-toys,28,25,23,30,0.7666666666666667,False,True
+bestseller-fashion,hot-deals,28,24,23,29,0.7931034482758621,False,True
+bestseller-toys,hot-deals,25,24,23,26,0.8846153846153846,False,True

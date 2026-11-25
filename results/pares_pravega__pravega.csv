@@ -1,0 +1,11 @@
+a,b,n_a,n_b,n_ab,n_uniao,jaccard,compartilha_componente,compartilha_componente_literal
+controller,host,757,243,81,919,0.088139281828074,True,True
+controller,impl,757,115,24,848,0.02830188679245283,True,True
+controller,standalone,757,83,36,804,0.04477611940298507,True,True
+controller,user,757,14,7,764,0.009162303664921465,True,True
+host,impl,243,115,43,315,0.1365079365079365,True,True
+host,standalone,243,83,31,295,0.10508474576271186,True,True
+host,user,243,14,6,251,0.02390438247011952,True,True
+impl,standalone,115,83,12,186,0.06451612903225806,True,True
+impl,user,115,14,2,127,0.015748031496062992,False,True
+standalone,user,83,14,2,95,0.021052631578947368,True,True

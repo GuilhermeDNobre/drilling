@@ -1,0 +1,11 @@
+a,b,n_a,n_b,n_ab,n_uniao,jaccard,compartilha_componente,compartilha_componente_literal
+abixen-platform-business-intelligence-service,abixen-platform-configuration,307,44,17,334,0.05089820359281437,False,False
+abixen-platform-business-intelligence-service,abixen-platform-core,307,368,47,628,0.07484076433121019,True,True
+abixen-platform-business-intelligence-service,abixen-platform-web-client,307,355,37,625,0.0592,True,True
+abixen-platform-business-intelligence-service,abixen-platform-web-content-service,307,163,48,422,0.11374407582938388,True,True
+abixen-platform-configuration,abixen-platform-core,44,368,29,383,0.07571801566579635,False,False
+abixen-platform-configuration,abixen-platform-web-client,44,355,19,380,0.05,False,False
+abixen-platform-configuration,abixen-platform-web-content-service,44,163,16,191,0.08376963350785341,False,False
+abixen-platform-core,abixen-platform-web-client,368,355,72,651,0.11059907834101383,True,True
+abixen-platform-core,abixen-platform-web-content-service,368,163,42,489,0.08588957055214724,True,True
+abixen-platform-web-client,abixen-platform-web-content-service,355,163,29,489,0.05930470347648262,True,True

@@ -1,0 +1,13 @@
+etapa,criterio,n
+I1 base unificada,candidatos,395
+"Triagem I2-I5, E1-E2",excluidos: I4 (linguagem nao Java),287
+"Triagem I2-I5, E1-E2",excluidos: I3 (<3 contribuidores),33
+"Triagem I2-I5, E1-E2",excluidos: I2 (HTTP 404),11
+"Triagem I2-I5, E1-E2",excluidos: I5 (<100 commits),7
+"Triagem I2-I5, E1-E2",excluidos: E1 (fork),2
+"Triagem I2-I5, E1-E2",aprovados (lista embaralhada),55
+Exame I6/I7,examinados (ordem sequencial),31
+Exame I6/I7,reprovados: I6: menos de 3 servicos de negocio,14
+Exame I6/I7,reprovados: I7: nenhum componente compartilhado,9
+Exame I6/I7,aprovados (corpus),8
+Exame I6/I7,nao examinados (lista encerrada ao atingir o alvo),24
