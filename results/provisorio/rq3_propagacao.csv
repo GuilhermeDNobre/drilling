@@ -1,0 +1,9 @@
+repo,componente,n_commits,n_propagou,taxa_propagacao,abrangencia,abrangencia_direta
+microservices-patterns/ftgo-application,common-swagger,6,5,0.8333333333333334,7,7
+microservices-patterns/ftgo-application,ftgo-accounting-service-api,6,5,0.8333333333333334,2,2
+microservices-patterns/ftgo-application,ftgo-common,17,15,0.8823529411764706,7,2
+microservices-patterns/ftgo-application,ftgo-common-jpa,4,4,1.0,4,4
+microservices-patterns/ftgo-application,ftgo-consumer-service-api,8,7,0.875,2,2
+microservices-patterns/ftgo-application,ftgo-kitchen-service-api,14,10,0.7142857142857143,3,3
+microservices-patterns/ftgo-application,ftgo-order-service-api,16,14,0.875,3,3
+microservices-patterns/ftgo-application,ftgo-restaurant-service-api,10,10,1.0,4,4

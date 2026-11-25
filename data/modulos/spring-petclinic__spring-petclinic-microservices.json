@@ -1,0 +1,141 @@
+{
+  "repo": "spring-petclinic/spring-petclinic-microservices",
+  "commit": "81152fa10d1c2ba4ec5fdf2ede021a284b200726",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "spring-petclinic-microservices",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "spring-petclinic-admin-server",
+      "dir": "spring-petclinic-admin-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "admin"
+    },
+    {
+      "nome": "spring-petclinic-api-gateway",
+      "dir": "spring-petclinic-api-gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "spring-petclinic-config-server",
+      "dir": "spring-petclinic-config-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "configserver"
+    },
+    {
+      "nome": "spring-petclinic-customers-service",
+      "dir": "spring-petclinic-customers-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "spring-petclinic-discovery-server",
+      "dir": "spring-petclinic-discovery-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "discovery"
+    },
+    {
+      "nome": "spring-petclinic-genai-service",
+      "dir": "spring-petclinic-genai-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "spring-petclinic-vets-service",
+      "dir": "spring-petclinic-vets-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "spring-petclinic-visits-service",
+      "dir": "spring-petclinic-visits-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "n_servicos": 4,
+  "i6": true,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

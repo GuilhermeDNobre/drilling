@@ -1,0 +1,145 @@
+"""Testes de metricas.py com valores calculados à mão (12 commits, 5 serviços)."""
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+import pandas as pd
+import pytest
+
+from mineracao import metricas as M
+
+# nome -> (servicos, componentes, n_arquivos)
+_LINHAS = [
+    ("a;b", "lib", 3),
+    ("a", "", 1),
+    ("a;b;c", "core;lib", 10),
+    ("b", "core", 2),
+    ("c", "", 1),
+    ("", "", 1),
+    ("b;c", "", 4),
+    ("a", "lib", 2),
+    ("a;b", "", 2),
+    ("a", "core", 1),
+    ("a;c", "lib", 2),
+    ("", "lib", 1),
+]
+
+
+def commits_sinteticos() -> pd.DataFrame:
+    df = pd.DataFrame({
+        "sha": [f"{i:040x}" for i in range(1, len(_LINHAS) + 1)],
+        "data": "2020-01-01T00:00:00+00:00", "autor_email": "x@y.z",
+        "n_arquivos": [l[2] for l in _LINHAS],
+        "servicos": [l[0] for l in _LINHAS], "componentes": [l[1] for l in _LINHAS],
+        "outros_modulos": "",
+    })
+    return M.preparar_commits(df)
+
+
+def modulos_sinteticos() -> dict:
+    mods = [{"nome": n, "dir": n, "tipo": "servico"} for n in "abcde"]
+    mods += [{"nome": "gw", "dir": "gw", "tipo": "infra"},
+             {"nome": "lib", "dir": "lib", "tipo": "componente"},
+             {"nome": "core", "dir": "core", "tipo": "componente"}]
+    return {"repo": "o/r", "modulos": mods, "componentes": [
+        {"nome": "lib", "dir": "lib", "dependentes_diretos": ["a", "b"], "dependentes_total": ["a", "b"],
+         "abrangencia": 2, "abrangencia_direta": 2},
+        {"nome": "core", "dir": "core", "dependentes_diretos": ["b"], "dependentes_total": ["b", "c"],
+         "abrangencia": 2, "abrangencia_direta": 1},
+    ]}
+
+
+def _par(df, a, b):
+    return df[(df.a == a) & (df.b == b)].iloc[0]
+
+
+def test_preparar_e_ler_commits(tmp_path):
+    c = commits_sinteticos()
+    assert c.loc[2, "set_servicos"] == frozenset("abc")
+    assert c.loc[5, "set_servicos"] == frozenset()
+    p = tmp_path / "c.csv"
+    c.drop(columns=[x for x in c.columns if x.startswith("set_")]).to_csv(p, index=False)
+    assert M.ler_commits(p).loc[2, "set_componentes"] == frozenset({"core", "lib"})
+
+
+def test_jaccard_todos_os_pares_e_nan():
+    pares = M.jaccard_pares(commits_sinteticos(), modulos_sinteticos())
+    assert len(pares) == 10  # C(5,2); 'gw' (infra) fora
+    assert _par(pares, "a", "b").jaccard == pytest.approx(3 / 9)
+    assert _par(pares, "a", "c").jaccard == pytest.approx(2 / 9)
+    assert _par(pares, "b", "c").jaccard == pytest.approx(2 / 7)
+    assert _par(pares, "a", "d").jaccard == 0  # par com 0 commits em comum permanece
+    assert _par(pares, "a", "d").n_uniao == 7
+    assert math.isnan(_par(pares, "d", "e").jaccard)
+    validos, n_excl = M.pares_validos(pares)
+    assert n_excl == 1 and len(validos) == 9
+
+
+def test_flag_compartilha_componente():
+    pares = M.jaccard_pares(commits_sinteticos(), modulos_sinteticos())
+    comp = {(r.a, r.b) for r in pares.itertuples() if r.compartilha_componente}
+    assert comp == {("a", "b"), ("b", "c")}  # lib: {a,b}; core: {b,c} (transitivo)
+
+
+def test_proporcao_multisservico():
+    assert M.proporcao_multisservico(commits_sinteticos()) == pytest.approx(5 / 12)
+
+
+def test_parcela_multisservico_toca_componente():
+    r = M.parcela_multisservico_toca_componente(commits_sinteticos(), modulos_sinteticos())
+    # multis: 1 (lib: a,b dependem -> sim), 3 (sim), 7 (sem comp), 9 (sem comp),
+    # 11 (lib toca, mas só 'a' dos serviços alterados depende -> não)
+    assert (r["n_multi"], r["n_toca"]) == (5, 2)
+    assert r["parcela"] == pytest.approx(2 / 5)
+
+
+def test_parcela_sem_multisservico_e_nan():
+    c = commits_sinteticos().iloc[[1]]
+    assert math.isnan(M.parcela_multisservico_toca_componente(c, modulos_sinteticos())["parcela"])
+
+
+def test_taxa_propagacao():
+    t = M.taxa_propagacao(commits_sinteticos(), modulos_sinteticos()).set_index("componente")
+    assert (t.loc["lib", "n_commits"], t.loc["lib", "n_propagou"]) == (5, 4)
+    assert t.loc["lib", "taxa_propagacao"] == pytest.approx(0.8)
+    assert (t.loc["core", "n_commits"], t.loc["core", "n_propagou"]) == (3, 2)
+    assert t.loc["core", "taxa_propagacao"] == pytest.approx(2 / 3)
+    assert t.loc["core", "abrangencia_direta"] == 1 and t.loc["core", "abrangencia"] == 2
+
+
+def test_taxa_propagacao_componente_nunca_alterado_e_nan():
+    t = M.taxa_propagacao(commits_sinteticos().iloc[[1, 4]], modulos_sinteticos())
+    assert t["taxa_propagacao"].isna().all()
+
+
+def test_abrangencia_e_proporcao_dependentes():
+    m = modulos_sinteticos()
+    assert M.abrangencia_componentes(m)["abrangencia"].tolist() == [2, 2]
+    assert M.proporcao_servicos_dependentes(m) == pytest.approx(3 / 5)  # a,b,c de 5 serviços
+
+
+def test_p95_e_filtro():
+    c = commits_sinteticos()
+    assert M.p95_arquivos(c) == pytest.approx(6.7)  # interpolação linear entre 4 e 10
+    f, lim = M.filtrar_p95(c)
+    assert lim == pytest.approx(6.7) and len(f) == 11 and (f.n_arquivos <= lim).all()
+    assert "a;b;c" not in set(f.servicos)  # commit de 10 arquivos removido
+
+
+def test_metricas_na_sensibilidade():
+    f, _ = M.filtrar_p95(commits_sinteticos())
+    pares = M.jaccard_pares(f, modulos_sinteticos())
+    assert _par(pares, "a", "b").jaccard == pytest.approx(1 / 4)
+    assert _par(pares, "a", "c").jaccard == pytest.approx(1 / 8)
+    assert _par(pares, "b", "c").jaccard == pytest.approx(1 / 6)
+    assert M.proporcao_multisservico(f) == pytest.approx(4 / 11)
+
+
+def test_resumo():
+    r = M.resumo(commits_sinteticos(), modulos_sinteticos())
+    assert r["n_commits"] == 12 and r["n_pares_excluidos_nan"] == 1
+    assert r["n_pares_com"] == 2 and r["n_pares_sem"] == 7
+    assert r["jaccard_mediana_com"] == pytest.approx((1 / 3 + 2 / 7) / 2)
+    assert r["jaccard_mediana_sem"] == 0

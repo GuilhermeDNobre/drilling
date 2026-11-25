@@ -1,0 +1,115 @@
+{
+  "repo": "ewolff/microservice",
+  "commit": "d1ccf504df5617288479902ad9eb2111df73ed65",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "microservice-demo",
+      "dir": "microservice-demo",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "microservice-demo-catalog",
+      "dir": "microservice-demo/microservice-demo-catalog",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "microservice-demo-customer",
+      "dir": "microservice-demo/microservice-demo-customer",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "microservice-demo-eureka-server",
+      "dir": "microservice-demo/microservice-demo-eureka-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "eureka"
+    },
+    {
+      "nome": "microservice-demo-order",
+      "dir": "microservice-demo/microservice-demo-order",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "microservice-demo-turbine-server",
+      "dir": "microservice-demo/microservice-demo-turbine-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "turbine"
+    },
+    {
+      "nome": "microservice-demo-zuul-server",
+      "dir": "microservice-demo/microservice-demo-zuul-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "zuul"
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "n_servicos": 3,
+  "i6": true,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

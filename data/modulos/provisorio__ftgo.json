@@ -1,0 +1,434 @@
+{
+  "repo": "microservices-patterns/ftgo-application",
+  "commit": "HEAD (provisorio)",
+  "build": "gradle",
+  "provisorio": true,
+  "aviso": "PROVISORIO: escrito a partir de settings.gradle/build.gradle (configs de teste e ftgoApiSpecification ignoradas); nao e saida de estatica.py",
+  "modulos": [
+    {
+      "nome": "common-swagger",
+      "dir": "common-swagger",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-test-util",
+      "dir": "ftgo-test-util",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-test-util-json-schema",
+      "dir": "ftgo-test-util-json-schema",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-common",
+      "dir": "ftgo-common",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-common-jpa",
+      "dir": "ftgo-common-jpa",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-order-service",
+      "dir": "ftgo-order-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile",
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [
+        "common-swagger",
+        "ftgo-accounting-service-api",
+        "ftgo-common-jpa",
+        "ftgo-consumer-service-api",
+        "ftgo-kitchen-service-api",
+        "ftgo-order-service-api",
+        "ftgo-restaurant-service-api"
+      ]
+    },
+    {
+      "nome": "ftgo-order-service-api",
+      "dir": "ftgo-order-service-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-common"
+      ]
+    },
+    {
+      "nome": "ftgo-order-service-contracts",
+      "dir": "ftgo-order-service-contracts",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-kitchen-service-api",
+      "dir": "ftgo-kitchen-service-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-common"
+      ]
+    },
+    {
+      "nome": "ftgo-kitchen-service",
+      "dir": "ftgo-kitchen-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile",
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [
+        "common-swagger",
+        "ftgo-common-jpa",
+        "ftgo-kitchen-service-api",
+        "ftgo-restaurant-service-api"
+      ]
+    },
+    {
+      "nome": "ftgo-kitchen-service-contracts",
+      "dir": "ftgo-kitchen-service-contracts",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-accounting-service-api",
+      "dir": "ftgo-accounting-service-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-common"
+      ]
+    },
+    {
+      "nome": "ftgo-accounting-service-api-spec",
+      "dir": "ftgo-accounting-service-api-spec",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-accounting-service",
+      "dir": "ftgo-accounting-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile",
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [
+        "common-swagger",
+        "ftgo-accounting-service-api"
+      ]
+    },
+    {
+      "nome": "ftgo-accounting-service-contracts",
+      "dir": "ftgo-accounting-service-contracts",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-consumer-service-api",
+      "dir": "ftgo-consumer-service-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-common"
+      ]
+    },
+    {
+      "nome": "ftgo-consumer-service-api-spec",
+      "dir": "ftgo-consumer-service-api-spec",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-consumer-service",
+      "dir": "ftgo-consumer-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile",
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [
+        "common-swagger",
+        "ftgo-consumer-service-api",
+        "ftgo-consumer-service-api-spec"
+      ]
+    },
+    {
+      "nome": "ftgo-consumer-service-contracts",
+      "dir": "ftgo-consumer-service-contracts",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-restaurant-service-api",
+      "dir": "ftgo-restaurant-service-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-common"
+      ]
+    },
+    {
+      "nome": "ftgo-restaurant-service-api-spec",
+      "dir": "ftgo-restaurant-service-api-spec",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-restaurant-service-contracts",
+      "dir": "ftgo-restaurant-service-contracts",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-restaurant-service",
+      "dir": "ftgo-restaurant-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile",
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [
+        "common-swagger",
+        "ftgo-common",
+        "ftgo-common-jpa",
+        "ftgo-restaurant-service-api",
+        "ftgo-restaurant-service-api-spec"
+      ]
+    },
+    {
+      "nome": "ftgo-order-history-service",
+      "dir": "ftgo-order-history-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile",
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [
+        "common-swagger",
+        "ftgo-order-service-api"
+      ]
+    },
+    {
+      "nome": "ftgo-delivery-service",
+      "dir": "ftgo-delivery-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile",
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [
+        "common-swagger",
+        "ftgo-common",
+        "ftgo-common-jpa",
+        "ftgo-delivery-service-api",
+        "ftgo-kitchen-service-api",
+        "ftgo-order-service-api",
+        "ftgo-restaurant-service-api"
+      ]
+    },
+    {
+      "nome": "ftgo-delivery-service-api",
+      "dir": "ftgo-delivery-service-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-common"
+      ]
+    },
+    {
+      "nome": "ftgo-api-gateway",
+      "dir": "ftgo-api-gateway",
+      "tipo": "infra",
+      "evidencia_servico": [],
+      "deps_internas": []
+    },
+    {
+      "nome": "ftgo-end-to-end-tests",
+      "dir": "ftgo-end-to-end-tests",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-accounting-service-api",
+        "ftgo-consumer-service-api",
+        "ftgo-delivery-service-api",
+        "ftgo-kitchen-service-api",
+        "ftgo-order-service-api",
+        "ftgo-restaurant-service-api"
+      ]
+    },
+    {
+      "nome": "ftgo-restaurant-service-aws-lambda",
+      "dir": "ftgo-restaurant-service-aws-lambda",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ftgo-common",
+        "ftgo-common-jpa",
+        "ftgo-restaurant-service-api"
+      ]
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "common-swagger",
+      "dir": "common-swagger",
+      "dependentes_diretos": [
+        "ftgo-accounting-service",
+        "ftgo-consumer-service",
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-history-service",
+        "ftgo-order-service",
+        "ftgo-restaurant-service"
+      ],
+      "dependentes_total": [
+        "ftgo-accounting-service",
+        "ftgo-consumer-service",
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-history-service",
+        "ftgo-order-service",
+        "ftgo-restaurant-service"
+      ],
+      "abrangencia": 7,
+      "abrangencia_direta": 7
+    },
+    {
+      "nome": "ftgo-accounting-service-api",
+      "dir": "ftgo-accounting-service-api",
+      "dependentes_diretos": [
+        "ftgo-accounting-service",
+        "ftgo-order-service"
+      ],
+      "dependentes_total": [
+        "ftgo-accounting-service",
+        "ftgo-order-service"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "ftgo-common",
+      "dir": "ftgo-common",
+      "dependentes_diretos": [
+        "ftgo-delivery-service",
+        "ftgo-restaurant-service"
+      ],
+      "dependentes_total": [
+        "ftgo-accounting-service",
+        "ftgo-consumer-service",
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-history-service",
+        "ftgo-order-service",
+        "ftgo-restaurant-service"
+      ],
+      "abrangencia": 7,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "ftgo-common-jpa",
+      "dir": "ftgo-common-jpa",
+      "dependentes_diretos": [
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-service",
+        "ftgo-restaurant-service"
+      ],
+      "dependentes_total": [
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-service",
+        "ftgo-restaurant-service"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 4
+    },
+    {
+      "nome": "ftgo-consumer-service-api",
+      "dir": "ftgo-consumer-service-api",
+      "dependentes_diretos": [
+        "ftgo-consumer-service",
+        "ftgo-order-service"
+      ],
+      "dependentes_total": [
+        "ftgo-consumer-service",
+        "ftgo-order-service"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "ftgo-kitchen-service-api",
+      "dir": "ftgo-kitchen-service-api",
+      "dependentes_diretos": [
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-service"
+      ],
+      "dependentes_total": [
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-service"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "ftgo-order-service-api",
+      "dir": "ftgo-order-service-api",
+      "dependentes_diretos": [
+        "ftgo-delivery-service",
+        "ftgo-order-history-service",
+        "ftgo-order-service"
+      ],
+      "dependentes_total": [
+        "ftgo-delivery-service",
+        "ftgo-order-history-service",
+        "ftgo-order-service"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "ftgo-restaurant-service-api",
+      "dir": "ftgo-restaurant-service-api",
+      "dependentes_diretos": [
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-service",
+        "ftgo-restaurant-service"
+      ],
+      "dependentes_total": [
+        "ftgo-delivery-service",
+        "ftgo-kitchen-service",
+        "ftgo-order-service",
+        "ftgo-restaurant-service"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 4
+    }
+  ]
+}

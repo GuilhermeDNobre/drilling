@@ -1,0 +1,3 @@
+repo,n_com,n_sem,mediana_com,mediana_sem,U,p,cliff_delta,so_descritivo,variante,n_commits,limite_p95,n_pares_excluidos_nan,p_holm,significativo
+microservices-patterns/ftgo-application,21,0,0.3763440860215054,,,,,True,original,233,,0,,False
+microservices-patterns/ftgo-application,21,0,0.3333333333333333,,,,,True,sensibilidade_p95,221,40.39999999999998,0,,False
