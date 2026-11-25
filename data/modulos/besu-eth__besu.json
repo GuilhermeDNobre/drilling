@@ -1,0 +1,3453 @@
+{
+  "repo": "besu-eth/besu",
+  "commit": "b55e7ec0ce02ca357e0b4899b9ed8db509d9cd7c",
+  "build": "gradle",
+  "modulos": [
+    {
+      "nome": "besu",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "app",
+        "evmtool"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "app": [
+          "implementation"
+        ],
+        "evmtool": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "acceptance-tests",
+      "dir": "acceptance-tests",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    },
+    {
+      "nome": "catalogless-test-plugins",
+      "dir": "acceptance-tests/catalogless-test-plugins",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    },
+    {
+      "nome": "dsl",
+      "dir": "acceptance-tests/dsl",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api",
+        "app",
+        "blockcreation",
+        "clique",
+        "common",
+        "config",
+        "crypto/services",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "ibft",
+        "kvstore",
+        "metrics/core",
+        "p2p",
+        "permissioning",
+        "platform",
+        "plugin-api",
+        "plugins/rocksdb",
+        "qbft",
+        "rlp",
+        "testutil",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "api": [
+          "implementation"
+        ],
+        "app": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "clique": [
+          "implementation"
+        ],
+        "common": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "ibft": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "permissioning": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "plugins/rocksdb": [
+          "implementation"
+        ],
+        "qbft": [
+          "implementation"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "testutil": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    },
+    {
+      "nome": "tests",
+      "dir": "acceptance-tests/tests",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "api",
+        "config",
+        "datatypes",
+        "dsl",
+        "eth",
+        "ethereum/core",
+        "metrics/core",
+        "osaka",
+        "p2p",
+        "permissioning",
+        "platform",
+        "plugin-api",
+        "plugins/rocksdb",
+        "shanghai"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "api": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "dsl": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "osaka": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "permissioning": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "plugins/rocksdb": [
+          "implementation"
+        ],
+        "shanghai": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "osaka",
+      "dir": "acceptance-tests/tests/osaka",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    },
+    {
+      "nome": "shanghai",
+      "dir": "acceptance-tests/tests/shanghai",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    },
+    {
+      "nome": "app",
+      "dir": "app",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "api",
+        "blockcreation",
+        "clique",
+        "common",
+        "config",
+        "crypto/services",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "ethstats",
+        "evm",
+        "health",
+        "ibft",
+        "ibftlegacy",
+        "kvstore",
+        "merge",
+        "metrics/core",
+        "nat",
+        "p2p",
+        "permissioning",
+        "platform",
+        "plugin-api",
+        "plugins/rocksdb",
+        "qbft",
+        "qbft-core",
+        "rlp",
+        "trie",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "api": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "clique": [
+          "implementation"
+        ],
+        "common": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "api",
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "ethstats": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "health": [
+          "implementation"
+        ],
+        "ibft": [
+          "implementation"
+        ],
+        "ibftlegacy": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "merge": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "nat": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "permissioning": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "plugins/rocksdb": [
+          "implementation"
+        ],
+        "qbft": [
+          "implementation"
+        ],
+        "qbft-core": [
+          "implementation"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "trie": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ]
+    },
+    {
+      "nome": "config",
+      "dir": "config",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ]
+    },
+    {
+      "nome": "consensus",
+      "dir": "consensus",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "clique",
+      "dir": "consensus/clique",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api",
+        "blockcreation",
+        "common",
+        "config",
+        "crypto/services",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "kvstore",
+        "p2p",
+        "platform",
+        "rlp",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "api": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "common": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "metrics/core",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "common",
+      "dir": "consensus/common",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api",
+        "blockcreation",
+        "config",
+        "crypto/services",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "p2p",
+        "platform",
+        "plugin-api",
+        "rlp",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "api": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "api"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "algorithms",
+        "metrics/core",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "ibft",
+      "dir": "consensus/ibft",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api",
+        "blockcreation",
+        "common",
+        "config",
+        "crypto/services",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "kvstore",
+        "p2p",
+        "platform",
+        "rlp"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "api": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "common": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "metrics/core",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "ibftlegacy",
+      "dir": "consensus/ibftlegacy",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "api",
+        "blockcreation",
+        "common",
+        "config",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "ibft",
+        "kvstore",
+        "metrics/core",
+        "p2p",
+        "platform",
+        "rlp"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "api": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "common": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "ibft": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "merge",
+      "dir": "consensus/merge",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "blockcreation",
+        "config",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "p2p",
+        "platform",
+        "plugin-api",
+        "trie",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "blockcreation": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation",
+          "jmh"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "trie": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "algorithms",
+        "common",
+        "crypto/services",
+        "metrics/core",
+        "testutil"
+      ]
+    },
+    {
+      "nome": "qbft",
+      "dir": "consensus/qbft",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api",
+        "blockcreation",
+        "common",
+        "config",
+        "crypto/services",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "ibftlegacy",
+        "p2p",
+        "platform",
+        "qbft-core",
+        "rlp"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "api": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "common": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "ibftlegacy": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "qbft-core": [
+          "implementation"
+        ],
+        "rlp": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "algorithms",
+        "metrics/core",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "qbft-core",
+      "dir": "consensus/qbft-core",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common",
+        "crypto/services",
+        "ethereum/core",
+        "p2p",
+        "platform",
+        "rlp",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "algorithms",
+        "config",
+        "eth",
+        "evm",
+        "metrics/core",
+        "qbft",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "crypto",
+      "dir": "crypto",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "algorithms",
+      "dir": "crypto/algorithms",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "crypto/plugin-api",
+      "dir": "crypto/plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "crypto/services",
+      "dir": "crypto/services",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "platform",
+        "plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "datatypes",
+      "dir": "datatypes",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "platform",
+        "rlp"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "ethereum",
+      "dir": "ethereum",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "api",
+      "dir": "ethereum/api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "blockcreation",
+        "config",
+        "crypto/services",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "merge",
+        "metrics/core",
+        "nat",
+        "p2p",
+        "permissioning",
+        "pipeline",
+        "platform",
+        "plugin-api",
+        "rlp",
+        "tasks",
+        "trie",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "blockcreation": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "merge": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "nat": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "permissioning": [
+          "implementation"
+        ],
+        "pipeline": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "tasks": [
+          "implementation"
+        ],
+        "trie": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "app",
+        "kvstore",
+        "testutil"
+      ]
+    },
+    {
+      "nome": "ethereum/api/plugin-api",
+      "dir": "ethereum/api/plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "blockcreation",
+      "dir": "ethereum/blockcreation",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "config",
+        "datatypes",
+        "eth",
+        "ethereum/blockcreation/plugin-api",
+        "ethereum/core",
+        "evm",
+        "kvstore",
+        "metrics/core",
+        "platform",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/blockcreation/plugin-api": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "app",
+        "referencetests",
+        "testutil"
+      ]
+    },
+    {
+      "nome": "ethereum/blockcreation/plugin-api",
+      "dir": "ethereum/blockcreation/plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform",
+        "plugin-api-execution",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api-execution": [
+          "api"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "ethereum/core",
+      "dir": "ethereum/core",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "config",
+        "datatypes",
+        "evm",
+        "kvstore",
+        "metrics/core",
+        "platform",
+        "plugin-api",
+        "plugins/rocksdb",
+        "rlp",
+        "trie",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation",
+          "jmhImplementation"
+        ],
+        "config": [
+          "implementation",
+          "jmhImplementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation",
+          "jmhImplementation"
+        ],
+        "metrics/core": [
+          "implementation",
+          "jmhImplementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation",
+          "jmhImplementation"
+        ],
+        "plugins/rocksdb": [
+          "jmhImplementation"
+        ],
+        "rlp": [
+          "implementation",
+          "jmhImplementation"
+        ],
+        "trie": [
+          "implementation",
+          "jmhImplementation"
+        ],
+        "util": [
+          "implementation",
+          "jmhImplementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "api",
+        "blockcreation",
+        "eth",
+        "referencetests",
+        "testutil"
+      ]
+    },
+    {
+      "nome": "plugin-api-chain",
+      "dir": "ethereum/core/plugin-api-chain",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugin-api-execution",
+      "dir": "ethereum/core/plugin-api-execution",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "evm",
+        "platform",
+        "plugin-api-worldstate",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "evm": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api-worldstate": [
+          "api"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugin-api-validation",
+      "dir": "ethereum/core/plugin-api-validation",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugin-api-worldstate",
+      "dir": "ethereum/core/plugin-api-worldstate",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "evm",
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "evm": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugin-api-worldstate-backend",
+      "dir": "ethereum/core/plugin-api-worldstate-backend",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "evm",
+        "metrics/plugin-api",
+        "platform",
+        "plugin-api/core",
+        "services/kvstore/plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "evm": [
+          "api"
+        ],
+        "metrics/plugin-api": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ],
+        "services/kvstore/plugin-api": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "eth",
+      "dir": "ethereum/eth",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "config",
+        "datatypes",
+        "ethereum/core",
+        "evm",
+        "kvstore",
+        "metrics/core",
+        "p2p",
+        "permissioning",
+        "pipeline",
+        "platform",
+        "rlp",
+        "tasks",
+        "trie",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "permissioning": [
+          "implementation"
+        ],
+        "pipeline": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "tasks": [
+          "implementation"
+        ],
+        "trie": [
+          "implementation"
+        ],
+        "util": [
+          "api",
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "crypto/services",
+        "mock-p2p",
+        "referencetests",
+        "testutil"
+      ]
+    },
+    {
+      "nome": "plugin-api-sync",
+      "dir": "ethereum/eth/plugin-api-sync",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugin-api-txpool",
+      "dir": "ethereum/eth/plugin-api-txpool",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "ethstats",
+      "dir": "ethereum/ethstats",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api",
+        "blockcreation",
+        "clique",
+        "config",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "p2p",
+        "platform",
+        "plugin-api",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "api": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "clique": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "metrics/core",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "evmtool",
+      "dir": "ethereum/evmtool",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [
+        "algorithms",
+        "api",
+        "app",
+        "blockcreation",
+        "config",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "kvstore",
+        "merge",
+        "metrics/core",
+        "platform",
+        "plugins/rocksdb",
+        "referencetests",
+        "rlp",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "api": [
+          "implementation"
+        ],
+        "app": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "merge": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugins/rocksdb": [
+          "implementation"
+        ],
+        "referencetests": [
+          "implementation"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "mock-p2p",
+      "dir": "ethereum/mock-p2p",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "p2p",
+        "permissioning",
+        "platform",
+        "plugin-api",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "p2p": [
+          "implementation"
+        ],
+        "permissioning": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "api"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "p2p",
+      "dir": "ethereum/p2p",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "crypto/services",
+        "datatypes",
+        "ethereum/core",
+        "metrics/core",
+        "nat",
+        "platform",
+        "rlp",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "crypto/services": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "nat": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "ethereum/p2p/plugin-api",
+      "dir": "ethereum/p2p/plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "permissioning",
+      "dir": "ethereum/permissioning",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "datatypes",
+        "ethereum/core",
+        "evm",
+        "metrics/core",
+        "p2p",
+        "platform",
+        "plugin-api",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "p2p": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "config",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "ethereum/permissioning/plugin-api",
+      "dir": "ethereum/permissioning/plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "referencetests",
+      "dir": "ethereum/referencetests",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "blockcreation",
+        "config",
+        "datatypes",
+        "eth",
+        "ethereum/core",
+        "evm",
+        "kvstore",
+        "merge",
+        "metrics/core",
+        "platform",
+        "rlp",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "blockcreation": [
+          "implementation"
+        ],
+        "config": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "eth": [
+          "implementation"
+        ],
+        "ethereum/core": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "merge": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "plugin-api",
+        "testutil",
+        "trie"
+      ]
+    },
+    {
+      "nome": "rlp",
+      "dir": "ethereum/rlp",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "util": [
+          "jmh"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ]
+    },
+    {
+      "nome": "trie",
+      "dir": "ethereum/trie",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "datatypes",
+        "platform",
+        "plugin-api",
+        "rlp"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "rlp": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "kvstore",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "evm",
+      "dir": "evm",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "datatypes",
+        "platform",
+        "rlp",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "rlp": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "metrics",
+      "dir": "metrics",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "metrics/core",
+      "dir": "metrics/core",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "util"
+      ]
+    },
+    {
+      "nome": "metrics/plugin-api",
+      "dir": "metrics/plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "metrics/rocksdb",
+      "dir": "metrics/rocksdb",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "metrics/core",
+        "platform",
+        "plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "metrics/core": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "nat",
+      "dir": "nat",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "ethereum/core",
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "platform",
+      "dir": "platform",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "algorithms",
+        "api",
+        "app",
+        "blockcreation",
+        "clique",
+        "common",
+        "config",
+        "crypto/plugin-api",
+        "crypto/services",
+        "datatypes",
+        "dsl",
+        "eth",
+        "ethereum/api/plugin-api",
+        "ethereum/blockcreation/plugin-api",
+        "ethereum/core",
+        "ethereum/p2p/plugin-api",
+        "ethereum/permissioning/plugin-api",
+        "evm",
+        "ibft",
+        "ibftlegacy",
+        "kvstore",
+        "merge",
+        "metrics/core",
+        "metrics/plugin-api",
+        "p2p",
+        "permissioning",
+        "pipeline",
+        "plugin-api",
+        "plugin-api-chain",
+        "plugin-api-execution",
+        "plugin-api-sync",
+        "plugin-api-txpool",
+        "plugin-api-validation",
+        "plugin-api-worldstate",
+        "plugin-api-worldstate-backend",
+        "plugin-api/core",
+        "qbft",
+        "qbft-core",
+        "referencetests",
+        "rlp",
+        "services/kvstore/plugin-api",
+        "tasks",
+        "testutil",
+        "trie",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "api"
+        ],
+        "api": [
+          "api"
+        ],
+        "app": [
+          "api"
+        ],
+        "blockcreation": [
+          "api"
+        ],
+        "clique": [
+          "api"
+        ],
+        "common": [
+          "api"
+        ],
+        "config": [
+          "api"
+        ],
+        "crypto/plugin-api": [
+          "api"
+        ],
+        "crypto/services": [
+          "api"
+        ],
+        "datatypes": [
+          "api"
+        ],
+        "dsl": [
+          "api"
+        ],
+        "eth": [
+          "api"
+        ],
+        "ethereum/api/plugin-api": [
+          "api"
+        ],
+        "ethereum/blockcreation/plugin-api": [
+          "api"
+        ],
+        "ethereum/core": [
+          "api"
+        ],
+        "ethereum/p2p/plugin-api": [
+          "api"
+        ],
+        "ethereum/permissioning/plugin-api": [
+          "api"
+        ],
+        "evm": [
+          "api"
+        ],
+        "ibft": [
+          "api"
+        ],
+        "ibftlegacy": [
+          "api"
+        ],
+        "kvstore": [
+          "api"
+        ],
+        "merge": [
+          "api"
+        ],
+        "metrics/core": [
+          "api"
+        ],
+        "metrics/plugin-api": [
+          "api"
+        ],
+        "p2p": [
+          "api"
+        ],
+        "permissioning": [
+          "api"
+        ],
+        "pipeline": [
+          "api"
+        ],
+        "plugin-api": [
+          "api"
+        ],
+        "plugin-api-chain": [
+          "api"
+        ],
+        "plugin-api-execution": [
+          "api"
+        ],
+        "plugin-api-sync": [
+          "api"
+        ],
+        "plugin-api-txpool": [
+          "api"
+        ],
+        "plugin-api-validation": [
+          "api"
+        ],
+        "plugin-api-worldstate": [
+          "api"
+        ],
+        "plugin-api-worldstate-backend": [
+          "api"
+        ],
+        "plugin-api/core": [
+          "api"
+        ],
+        "qbft": [
+          "api"
+        ],
+        "qbft-core": [
+          "api"
+        ],
+        "referencetests": [
+          "api"
+        ],
+        "rlp": [
+          "api"
+        ],
+        "services/kvstore/plugin-api": [
+          "api"
+        ],
+        "tasks": [
+          "api"
+        ],
+        "testutil": [
+          "api"
+        ],
+        "trie": [
+          "api"
+        ],
+        "util": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "sem_codigo"
+    },
+    {
+      "nome": "plugin-api",
+      "dir": "plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "crypto/plugin-api",
+        "datatypes",
+        "ethereum/api/plugin-api",
+        "ethereum/blockcreation/plugin-api",
+        "ethereum/p2p/plugin-api",
+        "ethereum/permissioning/plugin-api",
+        "evm",
+        "metrics/plugin-api",
+        "platform",
+        "plugin-api-chain",
+        "plugin-api-execution",
+        "plugin-api-sync",
+        "plugin-api-txpool",
+        "plugin-api-validation",
+        "plugin-api-worldstate",
+        "plugin-api-worldstate-backend",
+        "plugin-api/core",
+        "services/kvstore/plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "crypto/plugin-api": [
+          "api"
+        ],
+        "datatypes": [
+          "api"
+        ],
+        "ethereum/api/plugin-api": [
+          "api"
+        ],
+        "ethereum/blockcreation/plugin-api": [
+          "api"
+        ],
+        "ethereum/p2p/plugin-api": [
+          "api"
+        ],
+        "ethereum/permissioning/plugin-api": [
+          "api"
+        ],
+        "evm": [
+          "api"
+        ],
+        "metrics/plugin-api": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api-chain": [
+          "api"
+        ],
+        "plugin-api-execution": [
+          "api"
+        ],
+        "plugin-api-sync": [
+          "api"
+        ],
+        "plugin-api-txpool": [
+          "api"
+        ],
+        "plugin-api-validation": [
+          "api"
+        ],
+        "plugin-api-worldstate": [
+          "api"
+        ],
+        "plugin-api-worldstate-backend": [
+          "api"
+        ],
+        "plugin-api/core": [
+          "api"
+        ],
+        "services/kvstore/plugin-api": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugin-api/core",
+      "dir": "plugin-api/core",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugins",
+      "dir": "plugins",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "health",
+      "dir": "plugins/health",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "plugins/rocksdb",
+      "dir": "plugins/rocksdb",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "ethereum/core",
+        "kvstore",
+        "metrics/core",
+        "metrics/rocksdb",
+        "platform",
+        "plugin-api",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "ethereum/core": [
+          "implementation"
+        ],
+        "kvstore": [
+          "implementation"
+        ],
+        "metrics/core": [
+          "implementation"
+        ],
+        "metrics/rocksdb": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "api"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ]
+    },
+    {
+      "nome": "services",
+      "dir": "services",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "kvstore",
+      "dir": "services/kvstore",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform",
+        "plugin-api"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testutil"
+      ]
+    },
+    {
+      "nome": "services/kvstore/plugin-api",
+      "dir": "services/kvstore/plugin-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "datatypes",
+        "metrics/plugin-api",
+        "platform",
+        "plugin-api/core"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "datatypes": [
+          "api"
+        ],
+        "metrics/plugin-api": [
+          "api"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api/core": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "pipeline",
+      "dir": "services/pipeline",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "metrics/core",
+        "platform",
+        "plugin-api",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "metrics/core": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "util": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "tasks",
+      "dir": "services/tasks",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "metrics/core",
+        "platform",
+        "plugin-api",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "metrics/core": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "api"
+        ],
+        "util": [
+          "api"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "testfuzz",
+      "dir": "testfuzz",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "algorithms",
+        "app",
+        "datatypes",
+        "evm",
+        "platform",
+        "referencetests",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "algorithms": [
+          "implementation"
+        ],
+        "app": [
+          "implementation"
+        ],
+        "datatypes": [
+          "implementation"
+        ],
+        "evm": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "referencetests": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "testutil",
+      "dir": "testutil",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "eth",
+        "platform",
+        "plugin-api",
+        "util"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "eth": [
+          "implementation"
+        ],
+        "platform": [
+          "jmhAnnotationProcessor"
+        ],
+        "plugin-api": [
+          "implementation"
+        ],
+        "util": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "util",
+      "dir": "util",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "platform"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "platform": [
+          "jmhAnnotationProcessor"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "algorithms",
+      "dir": "crypto/algorithms",
+      "dependentes_diretos": [
+        "evmtool",
+        "testfuzz"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "api",
+      "dir": "ethereum/api",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "blockcreation",
+      "dir": "ethereum/blockcreation",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "config",
+      "dir": "config",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "datatypes",
+      "dir": "datatypes",
+      "dependentes_diretos": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "eth",
+      "dir": "ethereum/eth",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "ethereum/core",
+      "dir": "ethereum/core",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "evm",
+      "dir": "evm",
+      "dependentes_diretos": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "kvstore",
+      "dir": "services/kvstore",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "merge",
+      "dir": "consensus/merge",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "metrics/core",
+      "dir": "metrics/core",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "plugins/rocksdb",
+      "dir": "plugins/rocksdb",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "referencetests",
+      "dir": "ethereum/referencetests",
+      "dependentes_diretos": [
+        "evmtool",
+        "testfuzz"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "rlp",
+      "dir": "ethereum/rlp",
+      "dependentes_diretos": [
+        "app",
+        "evmtool"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "util",
+      "dir": "util",
+      "dependentes_diretos": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    }
+  ],
+  "componentes_transitivos": [
+    {
+      "nome": "clique",
+      "dir": "consensus/clique",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "common",
+      "dir": "consensus/common",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "crypto/plugin-api",
+      "dir": "crypto/plugin-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "crypto/services",
+      "dir": "crypto/services",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "ethereum/api/plugin-api",
+      "dir": "ethereum/api/plugin-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "ethereum/blockcreation/plugin-api",
+      "dir": "ethereum/blockcreation/plugin-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "ethereum/p2p/plugin-api",
+      "dir": "ethereum/p2p/plugin-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "ethereum/permissioning/plugin-api",
+      "dir": "ethereum/permissioning/plugin-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "ethstats",
+      "dir": "ethereum/ethstats",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "health",
+      "dir": "plugins/health",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "ibft",
+      "dir": "consensus/ibft",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "ibftlegacy",
+      "dir": "consensus/ibftlegacy",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "metrics/plugin-api",
+      "dir": "metrics/plugin-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "metrics/rocksdb",
+      "dir": "metrics/rocksdb",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "nat",
+      "dir": "nat",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "p2p",
+      "dir": "ethereum/p2p",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "permissioning",
+      "dir": "ethereum/permissioning",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "pipeline",
+      "dir": "services/pipeline",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api",
+      "dir": "plugin-api",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "plugin-api-chain",
+      "dir": "ethereum/core/plugin-api-chain",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api-execution",
+      "dir": "ethereum/core/plugin-api-execution",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api-sync",
+      "dir": "ethereum/eth/plugin-api-sync",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api-txpool",
+      "dir": "ethereum/eth/plugin-api-txpool",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api-validation",
+      "dir": "ethereum/core/plugin-api-validation",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api-worldstate",
+      "dir": "ethereum/core/plugin-api-worldstate",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api-worldstate-backend",
+      "dir": "ethereum/core/plugin-api-worldstate-backend",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "plugin-api/core",
+      "dir": "plugin-api/core",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "qbft",
+      "dir": "consensus/qbft",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "qbft-core",
+      "dir": "consensus/qbft-core",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "services/kvstore/plugin-api",
+      "dir": "services/kvstore/plugin-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "tasks",
+      "dir": "services/tasks",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "testutil",
+      "dir": "testutil",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "trie",
+      "dir": "ethereum/trie",
+      "dependentes_diretos": [
+        "app"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    }
+  ],
+  "modulos_sem_codigo_compartilhados": [
+    {
+      "nome": "platform",
+      "dir": "platform",
+      "dependentes_diretos": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "dependentes_total": [
+        "app",
+        "evmtool",
+        "testfuzz"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    }
+  ],
+  "n_servicos": 3,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 1.0,
+  "avisos": [
+    "acceptance-tests/detached-outdated-test-plugins/settings.gradle: settings aninhado em projeto ja incluido por outro settings; ignorado",
+    "acceptance-tests/detached-test-plugins/settings.gradle: settings aninhado em projeto ja incluido por outro settings; ignorado",
+    "build.gradle: dependencias em subprojects atribuidas a todos os modulos"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "repo": "ukwa/ukwa-heritrix",
+  "commit": "87a82a0c02fce709877826a29083c0e51d17abc7",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "bl-heritrix-modules",
+      "dir": ".",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

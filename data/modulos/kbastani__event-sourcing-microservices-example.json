@@ -1,0 +1,102 @@
+{
+  "repo": "kbastani/event-sourcing-microservices-example",
+  "commit": "f6fedc89a5269ca1d64f5cab74b5a4fdee5e1a52",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "event-sourcing-microservices-example",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "discovery-service",
+      "dir": "discovery-service",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "discovery"
+    },
+    {
+      "nome": "edge-service",
+      "dir": "edge-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "friend-service",
+      "dir": "friend-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "recommendation-service",
+      "dir": "recommendation-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "user-service",
+      "dir": "user-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 4,
+  "i6": true,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

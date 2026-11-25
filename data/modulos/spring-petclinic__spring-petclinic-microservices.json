@@ -133,6 +133,7 @@
   ],
   "componentes": [],
   "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
   "n_servicos": 4,
   "i6": true,
   "i7": false,

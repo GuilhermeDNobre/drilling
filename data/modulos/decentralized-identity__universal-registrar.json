@@ -1,0 +1,155 @@
+{
+  "repo": "decentralized-identity/universal-registrar",
+  "commit": "cda2cb77b6dacc56fdf417a822eb15859493054b",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "uni-registrar",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "uni-registrar-driver",
+      "dir": "driver",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "uni-registrar-core"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "uni-registrar-core": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "uni-registrar-driver-http",
+      "dir": "driver-http",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "uni-registrar-driver"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "uni-registrar-driver": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "uni-registrar-examples",
+      "dir": "examples",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "uni-registrar-client",
+        "uni-registrar-local"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "uni-registrar-client": [
+          "compile"
+        ],
+        "uni-registrar-local": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "uni-registrar-client",
+      "dir": "uni-registrar-client",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "uni-registrar-core"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "uni-registrar-core": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "uni-registrar-core",
+      "dir": "uni-registrar-core",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "uni-registrar-local",
+      "dir": "uni-registrar-local",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "uni-registrar-core",
+        "uni-registrar-driver",
+        "uni-registrar-driver-http"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "uni-registrar-core": [
+          "compile"
+        ],
+        "uni-registrar-driver": [
+          "compile"
+        ],
+        "uni-registrar-driver-http": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "uni-registrar-web",
+      "dir": "uni-registrar-web",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "uni-registrar-local"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "uni-registrar-local": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

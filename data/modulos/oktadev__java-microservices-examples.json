@@ -1,0 +1,260 @@
+{
+  "repo": "oktadev/java-microservices-examples",
+  "commit": "d971f6615125e85d0ffddee6574630d8173397ca",
+  "build": "misto",
+  "modulos": [
+    {
+      "nome": "jhipster-parent",
+      "dir": "jhipster",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "jhipster-k8s/blog",
+      "dir": "jhipster-k8s/blog",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "jhipster-k8s/gateway",
+      "dir": "jhipster-k8s/gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "jhipster-k8s/store",
+      "dir": "jhipster-k8s/store",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "jhipster/blog",
+      "dir": "jhipster/blog",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "jhipster/gateway",
+      "dir": "jhipster/gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "jhipster/store",
+      "dir": "jhipster/store",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "reactive-jhipster/blog",
+      "dir": "reactive-jhipster/blog",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "reactive-jhipster/gateway",
+      "dir": "reactive-jhipster/gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "reactive-jhipster/store",
+      "dir": "reactive-jhipster/store",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "cloud-parent",
+      "dir": "spring-boot+cloud",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "spring-boot+cloud/api-gateway",
+      "dir": "spring-boot+cloud/api-gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "spring-boot+cloud/car-service",
+      "dir": "spring-boot+cloud/car-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "spring-boot+cloud/discovery-service",
+      "dir": "spring-boot+cloud/discovery-service",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "discovery"
+    },
+    {
+      "nome": "reactive-parent",
+      "dir": "spring-cloud-gateway",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "spring-cloud-gateway/api-gateway",
+      "dir": "spring-cloud-gateway/api-gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "spring-cloud-gateway/car-service",
+      "dir": "spring-cloud-gateway/car-service",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "spring-cloud-gateway/discovery-service",
+      "dir": "spring-cloud-gateway/discovery-service",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "discovery"
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 7,
+  "i6": true,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

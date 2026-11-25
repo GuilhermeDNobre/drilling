@@ -1,0 +1,456 @@
+{
+  "repo": "asc-lab/micronaut-microservices-poc",
+  "commit": "9871a2e482f6ff8a358b8f3c6caa460374e76c36",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "agent-portal-gateway",
+      "dir": "agent-portal-gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "dashboard-service-api",
+        "documents-service-api",
+        "payment-service-api",
+        "policy-search-service-api",
+        "policy-service-api",
+        "pricing-service-api",
+        "product-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "dashboard-service-api": [
+          "compile"
+        ],
+        "documents-service-api": [
+          "compile"
+        ],
+        "payment-service-api": [
+          "compile"
+        ],
+        "policy-search-service-api": [
+          "compile"
+        ],
+        "policy-service-api": [
+          "compile"
+        ],
+        "pricing-service-api": [
+          "compile"
+        ],
+        "product-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "auth-service",
+      "dir": "auth-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "chat-service",
+      "dir": "chat-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "command-bus",
+      "dir": "command-bus",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "command-bus-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "command-bus-api",
+      "dir": "command-bus-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "dashboard-service",
+      "dir": "dashboard-service",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "command-bus",
+        "dashboard-service-api",
+        "policy-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus": [
+          "compile"
+        ],
+        "dashboard-service-api": [
+          "compile"
+        ],
+        "policy-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "infra_token": "dashboard"
+    },
+    {
+      "nome": "dashboard-service-api",
+      "dir": "dashboard-service-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "command-bus-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "documents-service",
+      "dir": "documents-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "command-bus",
+        "documents-service-api",
+        "policy-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus": [
+          "compile"
+        ],
+        "documents-service-api": [
+          "compile"
+        ],
+        "policy-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "policy-service"
+      ]
+    },
+    {
+      "nome": "documents-service-api",
+      "dir": "documents-service-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "policy-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "policy-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "payment-service",
+      "dir": "payment-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "payment-service-api",
+        "policy-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "payment-service-api": [
+          "compile"
+        ],
+        "policy-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "payment-service-api",
+      "dir": "payment-service-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "policy-search-service",
+      "dir": "policy-search-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "command-bus",
+        "policy-search-service-api",
+        "policy-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus": [
+          "compile"
+        ],
+        "policy-search-service-api": [
+          "compile"
+        ],
+        "policy-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "policy-search-service-api",
+      "dir": "policy-search-service-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "command-bus-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "policy-service",
+      "dir": "policy-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "command-bus",
+        "policy-service-api",
+        "pricing-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus": [
+          "compile"
+        ],
+        "policy-service-api": [
+          "compile"
+        ],
+        "pricing-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "policy-service-api",
+      "dir": "policy-service-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "command-bus-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "command-bus-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "pricing-service",
+      "dir": "pricing-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "pricing-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "pricing-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "pricing-service-api",
+      "dir": "pricing-service-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "product-service",
+      "dir": "product-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "product-service-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "product-service-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "product-service-api",
+      "dir": "product-service-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "policy-service-api",
+      "dir": "policy-service-api",
+      "dependentes_diretos": [
+        "documents-service",
+        "payment-service",
+        "policy-search-service",
+        "policy-service"
+      ],
+      "dependentes_total": [
+        "documents-service",
+        "payment-service",
+        "policy-search-service",
+        "policy-service"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 4
+    },
+    {
+      "nome": "command-bus",
+      "dir": "command-bus",
+      "dependentes_diretos": [
+        "documents-service",
+        "policy-search-service",
+        "policy-service"
+      ],
+      "dependentes_total": [
+        "documents-service",
+        "policy-search-service",
+        "policy-service"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "pricing-service-api",
+      "dir": "pricing-service-api",
+      "dependentes_diretos": [
+        "policy-service",
+        "pricing-service"
+      ],
+      "dependentes_total": [
+        "policy-service",
+        "pricing-service"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    }
+  ],
+  "componentes_transitivos": [
+    {
+      "nome": "command-bus-api",
+      "dir": "command-bus-api",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "documents-service",
+        "payment-service",
+        "policy-search-service",
+        "policy-service"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 0
+    }
+  ],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 8,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 0.625,
+  "avisos": []
+}

@@ -1,0 +1,224 @@
+{
+  "repo": "abixen/abixen-platform",
+  "commit": "7227b32852b08216a42665f9167dff0ed112c3f8",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "abixen-platform",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "abixen-platform-business-intelligence-service",
+      "dir": "abixen-platform-business-intelligence-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "abixen-platform-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "abixen-platform-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "abixen-platform-common",
+      "dir": "abixen-platform-common",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "abixen-platform-configuration",
+      "dir": "abixen-platform-configuration",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "abixen-platform-core",
+      "dir": "abixen-platform-core",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "abixen-platform-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "abixen-platform-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "abixen-platform-eureka",
+      "dir": "abixen-platform-eureka",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "eureka"
+    },
+    {
+      "nome": "abixen-platform-gateway",
+      "dir": "abixen-platform-gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "abixen-platform-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "abixen-platform-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "abixen-platform-hystrix-dashboard",
+      "dir": "abixen-platform-hystrix-dashboard",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "dashboard"
+    },
+    {
+      "nome": "abixen-platform-web-client",
+      "dir": "abixen-platform-web-client",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "abixen-platform-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "abixen-platform-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "abixen-platform-web-content-service",
+      "dir": "abixen-platform-web-content-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "abixen-platform-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "abixen-platform-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "abixen-platform-zipkin",
+      "dir": "abixen-platform-zipkin",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "zipkin"
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "abixen-platform-common",
+      "dir": "abixen-platform-common",
+      "dependentes_diretos": [
+        "abixen-platform-business-intelligence-service",
+        "abixen-platform-core",
+        "abixen-platform-web-client",
+        "abixen-platform-web-content-service"
+      ],
+      "dependentes_total": [
+        "abixen-platform-business-intelligence-service",
+        "abixen-platform-core",
+        "abixen-platform-web-client",
+        "abixen-platform-web-content-service"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 4
+    }
+  ],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 5,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 0.8,
+  "avisos": []
+}

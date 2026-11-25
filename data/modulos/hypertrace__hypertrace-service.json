@@ -1,0 +1,62 @@
+{
+  "repo": "hypertrace/hypertrace-service",
+  "commit": "a394a6d493eaf5e9678b3ea00ddbf28969c8a1db",
+  "build": "gradle",
+  "modulos": [
+    {
+      "nome": "hypertrace-service-root",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "hypertrace-data-config-service",
+      "dir": "hypertrace-data-config-service",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "hypertrace-data-query-service",
+      "dir": "hypertrace-data-query-service",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "hypertrace-service",
+      "dir": "hypertrace-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": [
+    "settings.gradle.kts: includeBuild: cada build incluido e lido pelo proprio settings; dependencias entre builds so por coordenadas de grupos declarados no repositorio"
+  ]
+}

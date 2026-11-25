@@ -1,0 +1,26 @@
+{
+  "repo": "jaheikki/cucumber-selenide-allure",
+  "commit": "04779ee2be7b1e43c26cc05434e3d5f44c0c4f94",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "cucumber-selenide-allure-tests",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 0,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

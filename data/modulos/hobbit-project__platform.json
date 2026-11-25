@@ -1,0 +1,77 @@
+{
+  "repo": "hobbit-project/platform",
+  "commit": "8517e05df4669f45c0ac056860e9feb622ec552e",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "analysis-component",
+      "dir": "analysis-component",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "Dockerfile"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "gui-serverbackend",
+      "dir": "hobbit-gui/gui-serverbackend",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "parent",
+      "dir": "parent-pom",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "platform-controller",
+      "dir": "platform-controller",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "storage-service",
+      "dir": "platform-storage/storage-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 4,
+  "i6": true,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

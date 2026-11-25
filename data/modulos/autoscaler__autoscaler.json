@@ -1,0 +1,210 @@
+{
+  "repo": "autoscaler/autoscaler",
+  "commit": "4d35d75a5a2741f3264f50e822dc5c5b6313da71",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "autoscale-aggregator",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "autoscale-acceptance-tests",
+      "dir": "autoscale-acceptance-tests",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [
+        "autoscale-api",
+        "autoscale-workload-rabbit"
+      ],
+      "papel": "teste"
+    },
+    {
+      "nome": "autoscale-api",
+      "dir": "autoscale-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "autoscale-core",
+      "dir": "autoscale-core",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "autoscale-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "autoscale-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "autoscale-email-alert-dispatcher",
+      "dir": "autoscale-email-alert-dispatcher",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "autoscale-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "autoscale-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "autoscale-kubernetes-container",
+      "dir": "autoscale-kubernetes-container",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "autoscale-core",
+        "autoscale-email-alert-dispatcher",
+        "autoscale-kubernetes-shared",
+        "autoscale-scaler-kubernetes",
+        "autoscale-source-kubernetes",
+        "autoscale-workload-rabbit"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "autoscale-core": [
+          "runtime"
+        ],
+        "autoscale-email-alert-dispatcher": [
+          "runtime"
+        ],
+        "autoscale-kubernetes-shared": [
+          "runtime"
+        ],
+        "autoscale-scaler-kubernetes": [
+          "runtime"
+        ],
+        "autoscale-source-kubernetes": [
+          "runtime"
+        ],
+        "autoscale-workload-rabbit": [
+          "runtime"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "autoscale-kubernetes-shared",
+      "dir": "autoscale-kubernetes-shared",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "autoscale-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "autoscale-api": [
+          "provided"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "autoscale-scaler-kubernetes",
+      "dir": "autoscale-scaler-kubernetes",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "autoscale-api",
+        "autoscale-kubernetes-shared"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "autoscale-api": [
+          "compile"
+        ],
+        "autoscale-kubernetes-shared": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "autoscale-source-kubernetes",
+      "dir": "autoscale-source-kubernetes",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "autoscale-api",
+        "autoscale-kubernetes-shared"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "autoscale-api": [
+          "compile"
+        ],
+        "autoscale-kubernetes-shared": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "autoscale-workload-rabbit",
+      "dir": "autoscale-workload-rabbit",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "autoscale-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "autoscale-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "autoscaler-docs",
+      "dir": "docs",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

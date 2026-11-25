@@ -1,0 +1,1048 @@
+{
+  "repo": "pravega/pravega",
+  "commit": "3142a01075bfae78d66588e46ff87e6e10225744",
+  "build": "gradle",
+  "modulos": [
+    {
+      "nome": "pravega",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "bindings",
+      "dir": "bindings",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common",
+        "metrics",
+        "storage"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ],
+        "metrics": [
+          "compile"
+        ],
+        "storage": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "admin",
+      "dir": "cli/admin",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "cluster",
+        "common",
+        "controller",
+        "host",
+        "impl",
+        "integration",
+        "security",
+        "server",
+        "storage",
+        "testcommon"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "cluster": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "controller": [
+          "compile"
+        ],
+        "host": [
+          "compile"
+        ],
+        "impl": [
+          "compile"
+        ],
+        "integration": [
+          "compile"
+        ],
+        "security": [
+          "compile"
+        ],
+        "server": [
+          "compile"
+        ],
+        "storage": [
+          "compile"
+        ],
+        "testcommon": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "infra_token": "admin"
+    },
+    {
+      "nome": "user",
+      "dir": "cli/user",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "client",
+        "common",
+        "protocol",
+        "testcommon"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "client": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "protocol": [
+          "compile"
+        ],
+        "testcommon": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "integration"
+      ]
+    },
+    {
+      "nome": "client",
+      "dir": "client",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "authplugin",
+        "common",
+        "controller-api",
+        "protocol",
+        "security"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "authplugin": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "controller-api": [
+          "compile"
+        ],
+        "protocol": [
+          "compile"
+        ],
+        "security": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "common",
+      "dir": "common",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "common_server",
+      "dir": "common_server",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "controller",
+      "dir": "controller",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "authplugin",
+        "basic-authplugin",
+        "client",
+        "cluster",
+        "common",
+        "controller-api",
+        "health",
+        "health-bindings",
+        "metrics",
+        "rest",
+        "security"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "authplugin": [
+          "compile"
+        ],
+        "basic-authplugin": [
+          "compile"
+        ],
+        "client": [
+          "compile"
+        ],
+        "cluster": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "controller-api": [
+          "compile"
+        ],
+        "health": [
+          "compile"
+        ],
+        "health-bindings": [
+          "compile"
+        ],
+        "metrics": [
+          "compile"
+        ],
+        "rest": [
+          "compile"
+        ],
+        "security": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "contracts",
+      "dir": "segmentstore/contracts",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common",
+        "common_server"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ],
+        "common_server": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "server",
+      "dir": "segmentstore/server",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common",
+        "common_server",
+        "contracts",
+        "health",
+        "metrics",
+        "rest",
+        "storage"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ],
+        "common_server": [
+          "compile"
+        ],
+        "contracts": [
+          "compile"
+        ],
+        "health": [
+          "compile"
+        ],
+        "metrics": [
+          "compile"
+        ],
+        "rest": [
+          "compile"
+        ],
+        "storage": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "bindings",
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "host",
+      "dir": "segmentstore/server/host",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "authplugin",
+        "bindings",
+        "client",
+        "cluster",
+        "common",
+        "contracts",
+        "health",
+        "health-bindings",
+        "impl",
+        "rest",
+        "security",
+        "server",
+        "storage"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "authplugin": [
+          "compile"
+        ],
+        "bindings": [
+          "compile"
+        ],
+        "client": [
+          "compile"
+        ],
+        "cluster": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "contracts": [
+          "compile"
+        ],
+        "health": [
+          "compile"
+        ],
+        "health-bindings": [
+          "compile"
+        ],
+        "impl": [
+          "compile"
+        ],
+        "rest": [
+          "compile"
+        ],
+        "security": [
+          "compile"
+        ],
+        "server": [
+          "compile"
+        ],
+        "storage": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "storage",
+      "dir": "segmentstore/storage",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common",
+        "contracts",
+        "metrics",
+        "protocol"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ],
+        "contracts": [
+          "compile"
+        ],
+        "metrics": [
+          "compile"
+        ],
+        "protocol": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "impl",
+      "dir": "segmentstore/storage/impl",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "common",
+        "metrics",
+        "storage"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ],
+        "metrics": [
+          "compile"
+        ],
+        "storage": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "authplugin",
+      "dir": "shared/authplugin",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "basic-authplugin",
+      "dir": "shared/basic-authplugin",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "authplugin",
+        "common",
+        "security"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "authplugin": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "security": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "cluster",
+      "dir": "shared/cluster",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "controller-api",
+      "dir": "shared/controller-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "health",
+      "dir": "shared/health",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "health-bindings",
+      "dir": "shared/health-bindings",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "health",
+        "rest"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "health": [
+          "compile"
+        ],
+        "rest": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "metrics",
+      "dir": "shared/metrics",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "protocol",
+      "dir": "shared/protocol",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "common"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "rest",
+      "dir": "shared/rest",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "authplugin",
+        "basic-authplugin",
+        "common",
+        "security"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "authplugin": [
+          "compile"
+        ],
+        "basic-authplugin": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "security": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "security",
+      "dir": "shared/security",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "authplugin",
+        "common",
+        "protocol"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "authplugin": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "protocol": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "standalone",
+      "dir": "standalone",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "bindings",
+        "client",
+        "common",
+        "contracts",
+        "controller",
+        "host",
+        "impl",
+        "server",
+        "storage"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "bindings": [
+          "compile"
+        ],
+        "client": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "contracts": [
+          "compile"
+        ],
+        "controller": [
+          "compile"
+        ],
+        "host": [
+          "compile"
+        ],
+        "impl": [
+          "compile"
+        ],
+        "server": [
+          "compile"
+        ],
+        "storage": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "testcommon"
+      ]
+    },
+    {
+      "nome": "integration",
+      "dir": "test/integration",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "client",
+        "common",
+        "controller",
+        "host",
+        "server",
+        "testcommon"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "client": [
+          "compile"
+        ],
+        "common": [
+          "compile"
+        ],
+        "controller": [
+          "compile"
+        ],
+        "host": [
+          "compile"
+        ],
+        "server": [
+          "compile"
+        ],
+        "testcommon": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "metrics",
+        "protocol"
+      ],
+      "papel": "teste"
+    },
+    {
+      "nome": "system",
+      "dir": "test/system",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "client",
+        "testcommon"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "client": [
+          "compile"
+        ],
+        "testcommon": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    },
+    {
+      "nome": "testcommon",
+      "dir": "test/testcommon",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "common",
+      "dir": "common",
+      "dependentes_diretos": [
+        "controller",
+        "host",
+        "impl",
+        "standalone",
+        "user"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "impl",
+        "standalone",
+        "user"
+      ],
+      "abrangencia": 5,
+      "abrangencia_direta": 5
+    },
+    {
+      "nome": "authplugin",
+      "dir": "shared/authplugin",
+      "dependentes_diretos": [
+        "controller",
+        "host"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone",
+        "user"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "client",
+      "dir": "client",
+      "dependentes_diretos": [
+        "controller",
+        "host",
+        "standalone",
+        "user"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone",
+        "user"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 4
+    },
+    {
+      "nome": "metrics",
+      "dir": "shared/metrics",
+      "dependentes_diretos": [
+        "controller",
+        "impl"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "impl",
+        "standalone"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "security",
+      "dir": "shared/security",
+      "dependentes_diretos": [
+        "controller",
+        "host"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone",
+        "user"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "cluster",
+      "dir": "shared/cluster",
+      "dependentes_diretos": [
+        "controller",
+        "host"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "contracts",
+      "dir": "segmentstore/contracts",
+      "dependentes_diretos": [
+        "host",
+        "standalone"
+      ],
+      "dependentes_total": [
+        "host",
+        "impl",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "health",
+      "dir": "shared/health",
+      "dependentes_diretos": [
+        "controller",
+        "host"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "health-bindings",
+      "dir": "shared/health-bindings",
+      "dependentes_diretos": [
+        "controller",
+        "host"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "rest",
+      "dir": "shared/rest",
+      "dependentes_diretos": [
+        "controller",
+        "host"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "storage",
+      "dir": "segmentstore/storage",
+      "dependentes_diretos": [
+        "host",
+        "impl",
+        "standalone"
+      ],
+      "dependentes_total": [
+        "host",
+        "impl",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "bindings",
+      "dir": "bindings",
+      "dependentes_diretos": [
+        "host",
+        "standalone"
+      ],
+      "dependentes_total": [
+        "host",
+        "standalone"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "server",
+      "dir": "segmentstore/server",
+      "dependentes_diretos": [
+        "host",
+        "standalone"
+      ],
+      "dependentes_total": [
+        "host",
+        "standalone"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    }
+  ],
+  "componentes_transitivos": [
+    {
+      "nome": "protocol",
+      "dir": "shared/protocol",
+      "dependentes_diretos": [
+        "user"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "impl",
+        "standalone",
+        "user"
+      ],
+      "abrangencia": 5,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "controller-api",
+      "dir": "shared/controller-api",
+      "dependentes_diretos": [
+        "controller"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone",
+        "user"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "basic-authplugin",
+      "dir": "shared/basic-authplugin",
+      "dependentes_diretos": [
+        "controller"
+      ],
+      "dependentes_total": [
+        "controller",
+        "host",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "common_server",
+      "dir": "common_server",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "host",
+        "impl",
+        "standalone"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 0
+    }
+  ],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 5,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 1.0,
+  "avisos": []
+}

@@ -107,6 +107,7 @@
   ],
   "componentes": [],
   "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
   "n_servicos": 3,
   "i6": true,
   "i7": false,

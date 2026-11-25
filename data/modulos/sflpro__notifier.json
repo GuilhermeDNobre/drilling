@@ -1,0 +1,695 @@
+{
+  "repo": "sflpro/notifier",
+  "commit": "0b62c9c7c070ed0cefbf4646de79728c82f863ee",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "notifier",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "api",
+      "dir": "api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "api-client-library",
+      "dir": "api/api-client-library",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api-model"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "api-model": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "api-facade",
+      "dir": "api/api-facade",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api-model",
+        "core-services"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "api-model": [
+          "compile"
+        ],
+        "core-services": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "core-services-impl"
+      ],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "api-model",
+      "dir": "api/api-model",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "api-web",
+      "dir": "api/api-web",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [
+        "api-facade",
+        "core-services-impl",
+        "direct-sender",
+        "infra-queue-producer"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "api-facade": [
+          "compile"
+        ],
+        "core-services-impl": [
+          "compile"
+        ],
+        "direct-sender": [
+          "compile"
+        ],
+        "infra-queue-producer": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "core",
+      "dir": "core",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "core-db-entities",
+      "dir": "core/core-db-entities",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "core-db-repositories",
+      "dir": "core/core-db-repositories",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-db-entities"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-db-entities": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "core-test-toolkit"
+      ],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "core-services",
+      "dir": "core/core-services",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-db-entities"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-db-entities": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "core-services-impl",
+      "dir": "core/core-services-impl",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-db-repositories",
+        "core-services",
+        "notification-provider-spi"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-db-repositories": [
+          "compile"
+        ],
+        "core-services": [
+          "compile"
+        ],
+        "notification-provider-spi": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "core-test-toolkit"
+      ]
+    },
+    {
+      "nome": "core-test-toolkit",
+      "dir": "core/core-test-toolkit",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-services",
+        "notification-provider-spi"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-services": [
+          "compile"
+        ],
+        "notification-provider-spi": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "teste"
+    },
+    {
+      "nome": "direct-sender",
+      "dir": "direct-sender",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-services-impl",
+        "infra-integrations-email",
+        "infra-integrations-push",
+        "infra-integrations-sms"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-services-impl": [
+          "compile"
+        ],
+        "infra-integrations-email": [
+          "compile"
+        ],
+        "infra-integrations-push": [
+          "compile"
+        ],
+        "infra-integrations-sms": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "core-test-toolkit"
+      ],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "infra",
+      "dir": "infra",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "infra-integrations",
+      "dir": "infra/infra-integrations",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "notification-provider-spi"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "notification-provider-spi": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "infra-integrations-common",
+      "dir": "infra/infra-integrations/infra-integrations-common",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "notification-provider-spi"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "notification-provider-spi": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "infra-integrations-email",
+      "dir": "infra/infra-integrations/infra-integrations-email",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "infra-integrations-common",
+        "notification-provider-spi"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "infra-integrations-common": [
+          "compile"
+        ],
+        "notification-provider-spi": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "infra-integrations-push",
+      "dir": "infra/infra-integrations/infra-integrations-push",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "notification-provider-spi"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "notification-provider-spi": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "infra-integrations-sms",
+      "dir": "infra/infra-integrations/infra-integrations-sms",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "infra-integrations-common",
+        "notification-provider-spi"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "infra-integrations-common": [
+          "compile"
+        ],
+        "notification-provider-spi": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "infra-queue",
+      "dir": "infra/infra-queue",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "infra-queue-common",
+      "dir": "infra/infra-queue/infra-queue-common",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-services"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-services": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "infra-queue-consumer",
+      "dir": "infra/infra-queue/infra-queue-consumer",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-db-repositories",
+        "core-services",
+        "infra-queue-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-db-repositories": [
+          "compile"
+        ],
+        "core-services": [
+          "compile"
+        ],
+        "infra-queue-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "infra-queue-producer",
+      "dir": "infra/infra-queue/infra-queue-producer",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "core-services",
+        "infra-queue-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-services": [
+          "compile"
+        ],
+        "infra-queue-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "notification-provider-spi",
+      "dir": "notification-provider-spi",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "report",
+      "dir": "report",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "api-client-library",
+        "api-facade",
+        "api-model",
+        "api-web",
+        "core-db-entities",
+        "core-db-repositories",
+        "core-services",
+        "core-services-impl",
+        "core-test-toolkit",
+        "direct-sender",
+        "infra-integrations-common",
+        "infra-integrations-email",
+        "infra-integrations-push",
+        "infra-integrations-sms",
+        "infra-queue-common",
+        "infra-queue-consumer",
+        "infra-queue-producer",
+        "worker"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "api-client-library": [
+          "compile"
+        ],
+        "api-facade": [
+          "compile"
+        ],
+        "api-model": [
+          "compile"
+        ],
+        "api-web": [
+          "compile"
+        ],
+        "core-db-entities": [
+          "compile"
+        ],
+        "core-db-repositories": [
+          "compile"
+        ],
+        "core-services": [
+          "compile"
+        ],
+        "core-services-impl": [
+          "compile"
+        ],
+        "core-test-toolkit": [
+          "compile"
+        ],
+        "direct-sender": [
+          "compile"
+        ],
+        "infra-integrations-common": [
+          "compile"
+        ],
+        "infra-integrations-email": [
+          "compile"
+        ],
+        "infra-integrations-push": [
+          "compile"
+        ],
+        "infra-integrations-sms": [
+          "compile"
+        ],
+        "infra-queue-common": [
+          "compile"
+        ],
+        "infra-queue-consumer": [
+          "compile"
+        ],
+        "infra-queue-producer": [
+          "compile"
+        ],
+        "worker": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "worker",
+      "dir": "worker",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [
+        "core-services-impl",
+        "infra-integrations-email",
+        "infra-integrations-push",
+        "infra-integrations-sms",
+        "infra-queue-common",
+        "infra-queue-consumer"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "core-services-impl": [
+          "compile"
+        ],
+        "infra-integrations-email": [
+          "compile"
+        ],
+        "infra-integrations-push": [
+          "compile"
+        ],
+        "infra-integrations-sms": [
+          "compile"
+        ],
+        "infra-queue-common": [
+          "compile"
+        ],
+        "infra-queue-consumer": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "core-test-toolkit"
+      ]
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "core-services-impl",
+      "dir": "core/core-services-impl",
+      "dependentes_diretos": [
+        "api-web",
+        "worker"
+      ],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    }
+  ],
+  "componentes_transitivos": [
+    {
+      "nome": "core-db-entities",
+      "dir": "core/core-db-entities",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "core-db-repositories",
+      "dir": "core/core-db-repositories",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "core-services",
+      "dir": "core/core-services",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "infra-integrations-common",
+      "dir": "infra/infra-integrations/infra-integrations-common",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 0
+    },
+    {
+      "nome": "infra-integrations-email",
+      "dir": "infra/infra-integrations/infra-integrations-email",
+      "dependentes_diretos": [
+        "worker"
+      ],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "infra-integrations-push",
+      "dir": "infra/infra-integrations/infra-integrations-push",
+      "dependentes_diretos": [
+        "worker"
+      ],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "infra-integrations-sms",
+      "dir": "infra/infra-integrations/infra-integrations-sms",
+      "dependentes_diretos": [
+        "worker"
+      ],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "infra-queue-common",
+      "dir": "infra/infra-queue/infra-queue-common",
+      "dependentes_diretos": [
+        "worker"
+      ],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "notification-provider-spi",
+      "dir": "notification-provider-spi",
+      "dependentes_diretos": [],
+      "dependentes_total": [
+        "api-web",
+        "worker"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 0
+    }
+  ],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 2,
+  "i6": false,
+  "i7": true,
+  "proporcao_servicos_dependentes": 1.0,
+  "avisos": []
+}

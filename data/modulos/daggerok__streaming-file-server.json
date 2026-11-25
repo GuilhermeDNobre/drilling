@@ -1,0 +1,151 @@
+{
+  "repo": "daggerok/streaming-file-server",
+  "commit": "9ae219b9bec05e5b6d53df45de02cc8d1105cbdb",
+  "build": "misto",
+  "modulos": [
+    {
+      "nome": "daggerok__streaming-file-server",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "streaming-file-server",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "apps",
+      "dir": "modules/apps",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "file-items-service",
+      "dir": "modules/apps/file-items-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [
+        "props"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "props": [
+          "annotationProcessor",
+          "compileOnly",
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "file-server",
+      "dir": "modules/apps/file-server",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "docker",
+      "dir": "modules/docker",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "all",
+      "dir": "modules/docker/all",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "postgres",
+      "dir": "modules/docker/postgres",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "libraries",
+      "dir": "modules/libraries",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "props",
+      "dir": "modules/libraries/props",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "web-security",
+      "dir": "modules/libraries/web-security",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 5,
+  "i6": true,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

@@ -1,0 +1,28 @@
+{
+  "repo": "onap/clamp",
+  "commit": "a1618756f0980cdd9c4d095271d2e76e5c0a1bf2",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "clds",
+      "dir": ".",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

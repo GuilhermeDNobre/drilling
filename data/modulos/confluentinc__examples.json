@@ -1,0 +1,125 @@
+{
+  "repo": "confluentinc/examples",
+  "commit": "cc1c8c74c88817e9ecca3d6dfc2f8f47b2109d59",
+  "build": "misto",
+  "modulos": [
+    {
+      "nome": "ccloud-observability",
+      "dir": "ccloud-observability",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "clients/avro",
+      "dir": "clients/avro",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "clients/cloud/groovy",
+      "dir": "clients/cloud/groovy",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "clients/cloud/java",
+      "dir": "clients/cloud/java",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "java-springboot",
+      "dir": "clients/cloud/java-springboot",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "kotlin-clients-example",
+      "dir": "clients/cloud/kotlin",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "connect-streams-examples",
+      "dir": "connect-streams-pipeline",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "micro-services-examples",
+      "dir": "microservices-orders",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "multi-datacenter",
+      "dir": "multi-datacenter",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 9,
+  "i6": true,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

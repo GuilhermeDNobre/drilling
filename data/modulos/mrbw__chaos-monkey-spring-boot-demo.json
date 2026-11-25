@@ -1,0 +1,174 @@
+{
+  "repo": "mrbw/chaos-monkey-spring-boot-demo",
+  "commit": "bfefa2beb7d6888885228e0b613d210256af6f49",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "shopping-parent",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "api-gateway",
+      "dir": "api-gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [
+        "shared"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "shared": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "bestseller-fashion",
+      "dir": "bestseller-fashion",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "hot-deals"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "hot-deals": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "bestseller-toys",
+      "dir": "bestseller-toys",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "shared"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "shared": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "eureka-server",
+      "dir": "eureka-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "eureka"
+    },
+    {
+      "nome": "gateway",
+      "dir": "gateway",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "shared"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "shared": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "infra_token": "gateway"
+    },
+    {
+      "nome": "hot-deals",
+      "dir": "hot-deals",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "shared"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "shared": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "shared",
+      "dir": "shared",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "shared",
+      "dir": "shared",
+      "dependentes_diretos": [
+        "bestseller-toys",
+        "hot-deals"
+      ],
+      "dependentes_total": [
+        "bestseller-fashion",
+        "bestseller-toys",
+        "hot-deals"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    }
+  ],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 3,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 1.0,
+  "avisos": []
+}

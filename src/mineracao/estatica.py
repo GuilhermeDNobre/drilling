@@ -42,7 +42,8 @@ LIMITACOES = [
     "propriedades resolvidas apenas as simples (${project.*}, <properties> da cadeia de pais internos).",
     "Maven: dependencias herdadas so de pais que pertencem ao proprio repositorio.",
     "Gradle: parsing por regex em settings/build; nao executa o Gradle (sem scripts dinamicos, "
-    "loops de include, includeFlat, includeBuild, convention plugins em buildSrc).",
+    "loops de include (aproximados por varredura de subdiretorios), convention plugins em buildSrc; "
+    "includeBuild: dependencias entre builds so por coordenadas de grupos declarados no repositorio).",
     "Gradle: dependencias declaradas em blocos subprojects/allprojects sao atribuidas a todos os "
     "demais modulos do build (aproximacao, gera aviso).",
     "Servicos sao detectados por heuristica de texto (main, @SpringBootApplication, Dockerfile, "
@@ -57,9 +58,10 @@ INFRA_TOKENS = {
     "eureka", "discovery", "registry", "gateway", "zuul", "admin", "dashboard", "turbine",
     "zipkin", "configserver", "hystrix",
 }
+TESTE_TOKENS = {"test", "tests", "testing", "integrationtest", "integrationtests", "e2e", "endtoend"}
 RE_MAIN = re.compile(r"\bstatic\s+void\s+main\s*\(|\bfun\s+main\s*\(")
 RE_SPRING = re.compile(r"@SpringBootApplication\b")
-EXT_CODIGO = {".java", ".kt"}
+EXT_CODIGO = {".java", ".kt", ".groovy", ".scala"}
 # D-EQ-1: extensoes que caracterizam "codigo-fonte" para um modulo ser componente compartilhado.
 EXT_FONTE = {".java", ".kt", ".groovy", ".scala"}
 
@@ -98,6 +100,12 @@ def _infra_por_nome(*nomes: str) -> str | None:
         if achados:
             return sorted(achados)[0]
     return None
+
+
+def _teste_por_nome(nome: str, dir_: str) -> bool:
+    """Modulo dedicado a testes: algum token de teste no nome ou em qualquer segmento do diretorio."""
+    partes = [nome] + ([] if dir_ == "." else list(PurePosixPath(dir_).parts))
+    return any(_tokens_nome(p) & TESTE_TOKENS for p in partes)
 
 
 # --------------------------------------------------------------------------- modelo
@@ -274,26 +282,32 @@ def _limpar(texto: str) -> tuple[str, str]:
     return limpo, _RE_STR.sub(mascara, limpo)
 
 
-def _blocos(masked: str, nome: str):
-    """Gera (inicio_corpo, fim_corpo, pilha_de_rotulos_externos) de cada bloco `nome { ... }`."""
-    pilha: list[tuple[str, int]] = []
+def _blocos(masked: str, nome: str, original: str | None = None):
+    """Gera (inicio_corpo, fim_corpo, pilha) de cada bloco `nome { ... }`; `pilha` = lista de
+    (rotulo, trecho) dos blocos externos, onde `trecho` e o texto original do cabecalho do bloco
+    (ex.: `project('a:b')`), lido de `original` (mesmo tamanho de `masked`) quando dado."""
+    original = masked if original is None else original
+    pilha: list[tuple[str, int, str]] = []
     out = []
     i = 0
-    rot = re.compile(r"([A-Za-z_][\w.]*)\s*(?:\([^(){}]*\))?\s*$")
+    rot = re.compile(r"([A-Za-z_][\w.]*)\s*(?:\((?:[^(){}]|\([^(){}]*\))*\))?\s*$")
     while i < len(masked):
         c = masked[i]
         if c == "{":
-            m = rot.search(masked[max(0, i - 200):i])
-            pilha.append((m.group(1) if m else "", i))
+            ini_janela = max(0, i - 200)
+            m = rot.search(masked[ini_janela:i])
+            trecho = original[ini_janela + m.start():i] if m else ""
+            pilha.append((m.group(1) if m else "", i, trecho))
         elif c == "}" and pilha:
-            rotulo, ini = pilha.pop()
+            rotulo, ini, _ = pilha.pop()
             if rotulo == nome:
-                out.append((ini + 1, i, [r for r, _ in pilha]))
+                out.append((ini + 1, i, [(r, t) for r, _, t in pilha]))
         i += 1
     return out
 
 
 _RE_INCLUDE = re.compile(r"""\binclude\b\s*\(?\s*((?:(?:"[^"\n]+"|'[^'\n]+')\s*,?\s*)+)""")
+_RE_PROJ_ARG = re.compile(r"""\bproject\s*\(\s*(?:path\s*[:=]\s*)?["']([^"'\n]+)["']""")
 _RE_STRLIT = re.compile(r"""["']([^"'\n]+)["']""")
 _RE_PROJDIR = re.compile(
     r"""(?:project|findProject)\(\s*["'](:?[^"']+)["']\s*\)\s*\??\.\s*projectDir\s*=\s*([^\n;]+)""")
@@ -315,6 +329,41 @@ _RE_DEP_ACESSOR = re.compile(
     r"""projects\.(?P<acc>[A-Za-z_][\w.]*)""")
 
 
+_RE_DEP_COORD = re.compile(
+    r"""(?P<cfg>[A-Za-z_]\w*|"[^"\n]+"|'[^'\n]+')\s*\(?\s*\(?\s*(?:(?:platform|enforcedPlatform|testFixtures)\s*\(\s*)?"""
+    r"""["'](?P<g>[A-Za-z_][\w.\-]*):(?P<a>[\w.\-]+)(?::[^"'\n]*)?["']""")
+_RE_DEP_COORD_MAP = re.compile(
+    r"""(?P<cfg>[A-Za-z_]\w*)\s*\(?\s*group\s*[:=]\s*["'](?P<g>[^"'\n]+)["']\s*,\s*name\s*[:=]\s*["'](?P<a>[^"'\n]+)["']""")
+_RE_GRUPO = re.compile(r"""(?m)^[ \t]*group[ \t]*[=:]?[ \t]*["']([^"'\n]+)["']""")
+_RE_GRUPO_PROPS = re.compile(r"(?m)^[ \t]*group[ \t]*=[ \t]*([\w.\-]+)[ \t]*$")
+
+
+def _grupos_gradle(repo: Path) -> set[str]:
+    """Grupos declarados no repositorio (`group = "x"` em scripts *.gradle(.kts), `group=x` em
+    gradle.properties): so dependencias por coordenadas desses grupos sao tratadas como internas."""
+    grupos: set[str] = set()
+    for atual, _, files in _walk(repo):
+        for f in files:
+            if not (f.endswith((".gradle", ".gradle.kts")) or f == "gradle.properties"):
+                continue
+            try:
+                txt = Path(atual, f).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if f == "gradle.properties":
+                grupos.update(_RE_GRUPO_PROPS.findall(txt))
+            else:
+                grupos.update(_RE_GRUPO.findall(_limpar(txt)[0]))
+    return grupos
+
+
+def _reg_dep(origem: Modulo, cfg: str, destino: Modulo) -> None:
+    cfg = cfg.strip("\"'")
+    if destino is origem or cfg.lower() in _CFG_IGNORADAS:
+        return
+    (origem.deps_teste if "test" in cfg.lower() else origem.deps)[destino.id].add(cfg)
+
+
 def _camel(seg: str) -> str:
     partes = [p for p in re.split(r"[-_.]", seg) if p]
     if not partes:
@@ -323,7 +372,9 @@ def _camel(seg: str) -> str:
 
 
 def _arquivo_build(d: Path) -> Path | None:
-    for n in ("build.gradle", "build.gradle.kts"):
+    # `<nome-do-diretorio>.gradle`: convencao `project.buildFileName = "${project.name}.gradle"`
+    # (Netflix/Spinnaker), usada em settings.gradle de varios projetos.
+    for n in ("build.gradle", "build.gradle.kts", f"{d.name}.gradle", f"{d.name}.gradle.kts"):
         if (d / n).is_file():
             return d / n
     return None
@@ -338,16 +389,44 @@ def _modulos_gradle(repo: Path, avisos: list[str]) -> list[Modulo]:
                 settings.append(Path(atual, n))
                 break
     resultado: list[Modulo] = []
-    for sf in settings:
-        resultado.extend(_um_build_gradle(repo, sf, avisos))
+    coords: list[tuple[Modulo, str, str, str]] = []  # (origem, configuracao, grupo, artefato)
+    reivindicados: list[str] = []  # diretorios de projetos ja incluidos por um settings ancestral
+    for sf in settings:  # os.walk visita o diretorio pai antes dos filhos
+        rel = _rel(repo, sf.parent)
+        if any(rel == d or rel.startswith(d + "/") for d in reivindicados):
+            avisos.append(f"{_rel(repo, sf)}: settings aninhado em projeto ja incluido por outro settings; ignorado")
+            continue
+        mods = _um_build_gradle(repo, sf, avisos, coords)
+        resultado.extend(mods)
+        reivindicados.extend(m.dir for m in mods if m.dir != ".")
+    if coords:
+        grupos = _grupos_gradle(repo)
+        por_nome: dict[str, list[Modulo]] = defaultdict(list)
+        for m in resultado:
+            por_nome[m.extra["gradle_nome"]].append(m)
+        for origem, cfg, g, a in coords:
+            if g not in grupos:
+                continue
+            cands = por_nome.get(a, [])
+            if len(cands) == 1:
+                _reg_dep(origem, cfg, cands[0])
+            elif len(cands) > 1:
+                avisos.append(f"dependencia por coordenadas {g}:{a} ambigua ({len(cands)} projetos com esse nome); ignorada")
     return resultado
 
 
-def _um_build_gradle(repo: Path, sf: Path, avisos: list[str]) -> list[Modulo]:
+def _um_build_gradle(repo: Path, sf: Path, avisos: list[str],
+                     coords: list | None = None) -> list[Modulo]:
+    coords = [] if coords is None else coords
     sdir = sf.parent
     limpo, _ = _limpar(sf.read_text(encoding="utf-8", errors="replace"))
-    if re.search(r"\b(eachDir|listFiles|includeFlat|includeBuild)\b", limpo):
-        avisos.append(f"{_rel(repo, sf)}: includes dinamicos/includeFlat/includeBuild nao suportados")
+    dinamico = bool(re.search(r"\b(eachDir|listFiles|includeFlat)\b|\binclude\s*\(\s*\*", limpo))
+    if dinamico:
+        avisos.append(f"{_rel(repo, sf)}: includes dinamicos/includeFlat: alem dos include estaticos, "
+                      "subdiretorios com arquivo de build sao tratados como projetos incluidos (aproximacao)")
+    if re.search(r"\bincludeBuild\b", limpo):
+        avisos.append(f"{_rel(repo, sf)}: includeBuild: cada build incluido e lido pelo proprio settings; "
+                      "dependencias entre builds so por coordenadas de grupos declarados no repositorio")
 
     caminhos: list[str] = []
     for m in _RE_INCLUDE.finditer(limpo):
@@ -386,11 +465,23 @@ def _um_build_gradle(repo: Path, sf: Path, avisos: list[str]) -> list[Modulo]:
             if pp not in projetos and dd.is_dir() and _arquivo_build(dd) is not None:
                 projetos[pp] = dd
 
+    if dinamico:  # aproximacao de include(*expr): todo subdiretorio com build file (sem settings proprio)
+        ja = {x.resolve() for x in projetos.values()}
+        for atual, dirs, _ in os.walk(sdir):
+            dirs[:] = sorted(d for d in dirs if d not in IGNORAR_DIRS and d != "src" and d != "buildSrc"
+                             and not (Path(atual, d) / "settings.gradle").exists()
+                             and not (Path(atual, d) / "settings.gradle.kts").exists())
+            a = Path(atual)
+            if a != sdir and a.resolve() not in ja and _arquivo_build(a) is not None:
+                projetos[":" + ":".join(a.relative_to(sdir).parts)] = a
+                ja.add(a.resolve())
+
     mods: dict[str, Modulo] = {}
     for p, d in projetos.items():
         nome = nome_raiz if p == ":" else p.strip(":").split(":")[-1]
         mm = Modulo("gradle", nome, _rel(repo, d))
         mm.extra["gradle_path"] = p
+        mm.extra["gradle_nome"] = nome
         mods[p] = mm
 
     acessores: dict[str, str] = {}
@@ -432,17 +523,26 @@ def _um_build_gradle(repo: Path, sf: Path, avisos: list[str]) -> list[Modulo]:
         if bf is None:
             continue
         limpo, masked = _limpar(bf.read_text(encoding="utf-8", errors="replace"))
-        for ini, fim, pilha in _blocos(masked, "dependencies"):
-            if "buildscript" in pilha:
+        for ini, fim, pilha in _blocos(masked, "dependencies", limpo):
+            rotulos = [r for r, _ in pilha]
+            if "buildscript" in rotulos:
                 continue
             corpo = limpo[ini:fim]
-            globais = [r for r in pilha if r in ("subprojects", "allprojects", "configure")]
+            globais = [r for r in rotulos if r in ("subprojects", "allprojects", "configure")]
             alvos = [mods[p]]
-            if globais:
+            # `project('x') { dependencies { ... } }` e `configure(project(':x')) { ... }`: as
+            # dependencias pertencem ao projeto x (mais interno), nao ao projeto do arquivo.
+            alvo_bloco = next(([a for a in (alvo_path(x, p) for x in _RE_PROJ_ARG.findall(t))
+                                if a is not None]
+                               for r, t in reversed(pilha) if r in ("project", "configure")
+                               and _RE_PROJ_ARG.search(t)), None)
+            if alvo_bloco is not None:
+                alvos = [mods[a] for a in alvo_bloco]
+            elif globais:
                 alvos = [mm for q, mm in mods.items() if q != ":"] if ":" in mods and p == ":" \
                     else [mm for q, mm in mods.items() if q != p]
             achados = list(_RE_DEP_PROJECT.finditer(corpo)) + list(_RE_DEP_ACESSOR.finditer(corpo))
-            if globais and achados:
+            if globais and achados and alvo_bloco is None:
                 avisos.append(f"{_rel(repo, bf)}: dependencias em {globais[0]} atribuidas a todos os modulos")
             for rm in _RE_DEP_PROJECT.finditer(corpo):
                 for o in alvos:
@@ -451,6 +551,9 @@ def _um_build_gradle(repo: Path, sf: Path, avisos: list[str]) -> list[Modulo]:
             for rm in _RE_DEP_ACESSOR.finditer(corpo):
                 for o in alvos:
                     registrar(o, rm.group("cfg"), alvo_acessor(rm.group("acc")))
+            for rm in list(_RE_DEP_COORD.finditer(corpo)) + list(_RE_DEP_COORD_MAP.finditer(corpo)):
+                for o in alvos:
+                    coords.append((o, rm.group("cfg"), rm.group("g"), rm.group("a")))
     return list(mods.values())
 
 
@@ -620,6 +723,9 @@ def analisar(repo_dir: Path, repo: str) -> dict:
     for m in mods:
         if m.agregador:
             m.tipo = "outro"
+        elif _teste_por_nome(m.nome, m.dir):
+            m.tipo = "outro"  # modulo de teste (ex.: *-integration-tests, test/testcommon): nem servico nem componente
+            m.extra["papel"] = "teste"
         elif m.evidencias:
             tok = _infra_por_nome(m.nome, PurePosixPath(m.dir).name if m.dir != "." else "")
             m.tipo = "infra" if tok else "servico"

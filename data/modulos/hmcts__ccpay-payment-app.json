@@ -1,0 +1,55 @@
+{
+  "repo": "hmcts/ccpay-payment-app",
+  "commit": "426b7e8b97c145c0786611caeb9cddb3565bab2b",
+  "build": "gradle",
+  "modulos": [
+    {
+      "nome": "payment-app",
+      "dir": ".",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "case-payment-orders-client",
+      "dir": "case-payment-orders-client",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": [
+    "settings.gradle: diretorio de :payment-api inexistente (payment-api)",
+    "settings.gradle: diretorio de :payment-api-contract inexistente (payment-api-contract)",
+    "settings.gradle: diretorio de :payment-gov-pay-client inexistente (payment-gov-pay-client)",
+    "settings.gradle: diretorio de :payment-model inexistente (payment-model)",
+    "settings.gradle: diretorio de :payment-otp inexistente (payment-otp)",
+    "settings.gradle: diretorio de :payment-reference-data inexistente (payment-reference-data)",
+    "settings.gradle: projectDir de :case-payment-orders-client nao resolvido (\"$rootDir/case-payment-orders-client\" as File)",
+    "settings.gradle: projectDir de :payment-api nao resolvido (\"$rootDir/api\" as File)",
+    "settings.gradle: projectDir de :payment-api-contract nao resolvido (\"$rootDir/api-contract\" as File)",
+    "settings.gradle: projectDir de :payment-gov-pay-client nao resolvido (\"$rootDir/gov-pay-client\" as File)",
+    "settings.gradle: projectDir de :payment-model nao resolvido (\"$rootDir/model\" as File)",
+    "settings.gradle: projectDir de :payment-otp nao resolvido (\"$rootDir/otp\" as File)",
+    "settings.gradle: projectDir de :payment-reference-data nao resolvido (\"$rootDir/reference-data\" as File)"
+  ]
+}

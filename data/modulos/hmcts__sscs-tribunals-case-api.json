@@ -1,0 +1,30 @@
+{
+  "repo": "hmcts/sscs-tribunals-case-api",
+  "commit": "a0f89281274a5f30f6e76c8e1b6592cc2aed73e9",
+  "build": "gradle",
+  "modulos": [
+    {
+      "nome": "hmcts__sscs-tribunals-case-api",
+      "dir": ".",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

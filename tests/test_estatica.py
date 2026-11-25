@@ -325,3 +325,201 @@ def test_deq1_gradle_modulo_sem_codigo(tmp_path):
     r = analisar(tmp_path, "o/r")
     assert [c["nome"] for c in r["componentes"]] == ["core"]
     assert [c["nome"] for c in r["modulos_sem_codigo_compartilhados"]] == ["spec"]
+
+
+# ------------------------------------------------------------------ regressao: project('x') { dependencies {} }
+def test_gradle_dependencias_em_bloco_project_no_build_raiz(tmp_path):
+    """Pravega: tudo no build.gradle da raiz, dependencias dentro de `project('x') { ... }`."""
+    w(tmp_path, "settings.gradle", "include 'common', 'shared:util', 'svc-a', 'svc-b', 'svc-c'\n")
+    w(tmp_path, "build.gradle", """
+allprojects {
+    repositories { mavenCentral() }
+}
+project('common') {
+    dependencies { compile group: 'x', name: 'y', version: '1' }
+}
+project ('shared:util') {
+    dependencies {
+        compile project(':common')
+    }
+}
+project('svc-a') {
+    dependencies {
+        compile project(':shared:util')
+        compile project(':common')
+        testCompile project(path:':common', configuration:'testRuntime')
+    }
+}
+configure(project(':svc-b')) {
+    dependencies { implementation project(':common') }
+}
+project("svc-c") {
+    apply plugin: 'application'
+    dependencies {
+        compile project(':shared:util')
+    }
+}
+""")
+    w(tmp_path, "common/src/main/java/C.java", LIB)
+    w(tmp_path, "shared/util/src/main/java/U.java", LIB)
+    for n in ("svc-a", "svc-b", "svc-c"):
+        w(tmp_path, f"{n}/src/main/java/A.java", MAIN)
+    r = analisar(tmp_path, "o/r")
+    assert r["n_servicos"] == 3 and r["i6"] and r["i7"]
+    mods = {m["nome"]: m for m in r["modulos"]}
+    assert mods["svc-a"]["deps_internas"] == ["common", "util"]
+    assert mods["svc-b"]["deps_internas"] == ["common"]
+    assert mods["svc-c"]["deps_internas"] == ["util"]
+    assert mods["util"]["deps_internas"] == ["common"]
+    assert mods["common"]["deps_internas"] == []
+    assert not any(m["deps_internas"] for n, m in mods.items() if m["dir"] == ".")
+    c = comp(r, "common")
+    assert c["dependentes_diretos"] == ["svc-a", "svc-b"] and c["abrangencia"] == 3
+    u = next(x for x in r["componentes"] + r["componentes_transitivos"] if x["nome"] == "util")
+    assert u["dependentes_diretos"] == ["svc-a", "svc-c"]
+
+
+# ------------------------------------------------------------------ regressao: settings aninhado (projecteka)
+def test_gradle_settings_aninhado_em_projeto_incluido_nao_duplica_modulos(tmp_path):
+    """Cada subprojeto tem um settings.gradle proprio (so rootProject.name): nao e outro build."""
+    w(tmp_path, "settings.gradle", "include 'commons'\ninclude 'a'\ninclude 'b'\ninclude 'c'\n")
+    w(tmp_path, "build.gradle", "project(':a') {\n  dependencies { implementation project(':commons') }\n}\n")
+    w(tmp_path, "commons/build.gradle", "")
+    w(tmp_path, "commons/settings.gradle", "rootProject.name = 'commons'")
+    w(tmp_path, "commons/src/main/java/C.java", LIB)
+    for n in "abc":
+        w(tmp_path, f"{n}/settings.gradle", f"rootProject.name = '{n}x'")
+        w(tmp_path, f"{n}/build.gradle", "dependencies { implementation project(\":commons\") }\n" if n != "a" else "")
+        w(tmp_path, f"{n}/src/main/java/A.java", MAIN)
+    r = analisar(tmp_path, "o/r")
+    dirs = [m["dir"] for m in r["modulos"]]
+    assert len(dirs) == len(set(dirs)), dirs  # nenhum diretorio duplicado
+    assert sorted(m["nome"] for m in r["modulos"] if m["tipo"] == "servico") == ["a", "b", "c"]
+    assert r["n_servicos"] == 3 and r["i7"]
+    assert [c["nome"] for c in r["componentes"]] == ["commons"] and r["componentes"][0]["abrangencia"] == 3
+    assert any("settings aninhado" in a for a in r["avisos"])
+
+
+def test_gradle_builds_independentes_aninhados_continuam_separados(tmp_path):
+    """settings.gradle em diretorio NAO incluido por um settings ancestral e outro build (monorepo)."""
+    w(tmp_path, "settings.gradle", "include 'a'\n")
+    w(tmp_path, "build.gradle", "")
+    w(tmp_path, "a/build.gradle", "")
+    w(tmp_path, "a/src/main/java/A.java", MAIN)
+    w(tmp_path, "outro/settings.gradle", "include 'x', 'y'\n")
+    for n in "xy":
+        w(tmp_path, f"outro/{n}/build.gradle", "")
+        w(tmp_path, f"outro/{n}/src/main/java/A.java", MAIN)
+    r = analisar(tmp_path, "o/r")
+    assert sorted(m["dir"] for m in r["modulos"] if m["tipo"] == "servico") == ["a", "outro/x", "outro/y"]
+
+
+# ------------------------------------------------------------------ regressao: modulos de teste (sflpro, baragon, pravega)
+def test_modulos_de_teste_nao_sao_servico_nem_componente(tmp_path):
+    G = "g"
+    nomes = ["order-service", "user-service", "pay-service"]
+    teste = ["order-integration-tests", "core-test-toolkit", "SmokeIntegrationTests"]
+    w(tmp_path, "pom.xml", pom("root", G, packaging="pom", modules=nomes + teste + ["lib"]))
+    w(tmp_path, "lib/pom.xml", pom("lib", G))
+    w(tmp_path, "lib/src/main/java/L.java", LIB)
+    for n in nomes:
+        w(tmp_path, f"{n}/pom.xml", pom(n, G, deps=[(G, "lib"), (G, "core-test-toolkit")]))
+        w(tmp_path, f"{n}/src/main/java/A.java", MAIN)
+    for n in teste:  # tem main / @SpringBootApplication em src/main, mas e modulo de teste
+        w(tmp_path, f"{n}/pom.xml", pom(n, G, deps=[(G, "lib")]))
+        w(tmp_path, f"{n}/src/main/java/A.java", MAIN + "@SpringBootApplication class B {}")
+    r = analisar(tmp_path, "o/r")
+    t = tipos(r)
+    assert all(t[n] == "outro" for n in teste)
+    assert r["n_servicos"] == 3
+    assert [c["nome"] for c in r["componentes"]] == ["lib"]  # core-test-toolkit (3 dependentes) nao conta
+    assert next(m for m in r["modulos"] if m["nome"] == "core-test-toolkit")["papel"] == "teste"
+
+
+def test_modulo_de_teste_por_diretorio_e_servico_normal_com_nome_parecido(tmp_path):
+    w(tmp_path, "settings.gradle", "include 'test:integration', 'latest-service', 'contest-service', 'x'\n")
+    for d in ("test/integration", "latest-service", "contest-service", "x"):
+        w(tmp_path, f"{d}/build.gradle", "")
+        w(tmp_path, f"{d}/src/main/java/A.java", MAIN)
+    r = analisar(tmp_path, "o/r")
+    assert tipos(r)["integration"] == "outro"
+    assert tipos(r)["latest-service"] == "servico" and tipos(r)["contest-service"] == "servico"
+    assert r["n_servicos"] == 3
+
+
+# ------------------------------------------------------------------ regressao: Spinnaker (composite build)
+def _spinnaker_sintetico(tmp_path):
+    """Dois builds incluidos (includeBuild): `lib` (grupo io.x.lib) e `apps`, cujos modulos usam
+    `<nome>.gradle` como arquivo de build e dependem de lib por coordenadas; mains em Groovy."""
+    w(tmp_path, "settings.gradle", "includeBuild 'lib'\nincludeBuild 'apps'\n")
+    w(tmp_path, "lib/settings.gradle", """
+rootProject.name = 'lib'
+include 'lib-core', 'lib-web', 'lib-bom'
+def setBuildFile(project) { project.buildFileName = "${project.name}.gradle" }
+rootProject.children.each { setBuildFile(it) }
+""")
+    w(tmp_path, "lib/build.gradle", 'allprojects {\n  group = "io.x.lib"\n}\n')
+    w(tmp_path, "lib/lib-core/lib-core.gradle", "")
+    w(tmp_path, "lib/lib-core/src/main/java/C.java", LIB)
+    w(tmp_path, "lib/lib-web/lib-web.gradle", 'dependencies {\n  api project(":lib-core")\n}\n')
+    w(tmp_path, "lib/lib-web/src/main/java/W.java", LIB)
+    w(tmp_path, "lib/lib-bom/lib-bom.gradle", "")  # sem codigo (plataforma)
+    w(tmp_path, "apps/settings.gradle", """
+rootProject.name = 'apps'
+include 'a-web', 'b-web', 'c-web'
+def setBuildFile(project) { project.buildFileName = "${project.name}.gradle" }
+rootProject.children.each { setBuildFile(it) }
+""")
+    w(tmp_path, "apps/build.gradle", "")
+    for n in ("a", "b", "c"):
+        w(tmp_path, f"apps/{n}-web/{n}-web.gradle", """
+dependencies {
+  implementation platform("io.x.lib:lib-bom")
+  implementation "io.x.lib:lib-web"
+  implementation("io.x.lib:lib-core:1.0")
+  implementation "org.other:lib-core"
+  testImplementation "io.x.lib:lib-test"
+}
+""")
+        w(tmp_path, f"apps/{n}-web/src/main/groovy/Main.groovy", "class Main { static void main(String[] args) {} }\n")
+
+
+def test_gradle_buildfilename_coordenadas_internas_e_main_groovy(tmp_path):
+    _spinnaker_sintetico(tmp_path)
+    r = analisar(tmp_path, "o/r")
+    assert sorted(m["nome"] for m in r["modulos"] if m["tipo"] == "servico") == ["a-web", "b-web", "c-web"]
+    assert r["n_servicos"] == 3 and r["i6"] and r["i7"]
+    c = {x["nome"]: x for x in r["componentes"]}
+    # lib-web e lib-core via coordenadas do grupo declarado (io.x.lib); org.other:lib-core e externo
+    assert c["lib-web"]["dependentes_diretos"] == ["a-web", "b-web", "c-web"]
+    assert c["lib-core"]["dependentes_diretos"] == ["a-web", "b-web", "c-web"]
+    assert c["lib-core"]["abrangencia"] == 3
+    # lib-bom: modulo sem codigo compartilhado (D-EQ-1), nao e componente
+    assert "lib-bom" not in c
+    assert [x["nome"] for x in r["modulos_sem_codigo_compartilhados"]] == ["lib-bom"]
+    assert any("includeBuild" in a for a in r["avisos"])
+
+
+def test_gradle_coordenadas_de_grupo_nao_declarado_sao_externas(tmp_path):
+    w(tmp_path, "settings.gradle", "include 'core', 'a', 'b'\n")
+    w(tmp_path, "core/build.gradle", "")
+    w(tmp_path, "core/src/main/java/C.java", LIB)
+    for n in "ab":
+        w(tmp_path, f"{n}/build.gradle", 'dependencies { implementation "org.ext:core:1.0" }\n')
+        w(tmp_path, f"{n}/src/main/java/A.java", MAIN)
+    r = analisar(tmp_path, "o/r")
+    assert r["componentes"] == [] and not r["i7"]  # grupo org.ext nao e declarado no repositorio
+
+
+def test_gradle_include_dinamico_descobre_subprojetos_com_build_file(tmp_path):
+    w(tmp_path, "settings.gradle", "include 'a'\ninclude(*gradle.ext.provedores)\n")
+    w(tmp_path, "build.gradle", "")
+    for n in ("a", "prov-x", "prov-y"):
+        w(tmp_path, f"{n}/build.gradle", "")
+        w(tmp_path, f"{n}/src/main/java/A.java", LIB)
+    w(tmp_path, "svc/build.gradle", "dependencies { implementation project(':prov-x') }\n")
+    w(tmp_path, "svc/src/main/java/S.java", MAIN)
+    r = analisar(tmp_path, "o/r")
+    assert sorted(m["dir"] for m in r["modulos"]) == [".", "a", "prov-x", "prov-y", "svc"]
+    assert next(m for m in r["modulos"] if m["nome"] == "svc")["deps_internas"] == ["prov-x"]
+    assert any("includes dinamicos" in a for a in r["avisos"])

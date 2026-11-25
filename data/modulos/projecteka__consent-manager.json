@@ -1,0 +1,119 @@
+{
+  "repo": "projecteka/consent-manager",
+  "commit": "cfd93de77f7360d533d5ba27a364c35d5bf5533d",
+  "build": "gradle",
+  "modulos": [
+    {
+      "nome": "consent-manager",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "commons",
+      "dir": "commons",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "consent",
+      "dir": "consent",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "commons"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "commons": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "dataflow",
+      "dir": "dataflow",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [
+        "commons"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "commons": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "user",
+      "dir": "user",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [
+        "commons"
+      ],
+      "build": "gradle",
+      "deps_configuracoes": {
+        "commons": [
+          "implementation"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "commons",
+      "dir": "commons",
+      "dependentes_diretos": [
+        "consent",
+        "dataflow",
+        "user"
+      ],
+      "dependentes_total": [
+        "consent",
+        "dataflow",
+        "user"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    }
+  ],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 3,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 1.0,
+  "avisos": [
+    "commons/settings.gradle: settings aninhado em projeto ja incluido por outro settings; ignorado",
+    "consent/settings.gradle: settings aninhado em projeto ja incluido por outro settings; ignorado",
+    "dataflow/settings.gradle: settings aninhado em projeto ja incluido por outro settings; ignorado",
+    "user/settings.gradle: settings aninhado em projeto ja incluido por outro settings; ignorado"
+  ]
+}

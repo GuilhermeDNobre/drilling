@@ -1,0 +1,14 @@
+{
+  "repo": "sasanlabs/vulnerableapp",
+  "commit": "0cf9f5e61a9ab5cf99db10447f8df12db96006e4",
+  "build": "nenhum",
+  "modulos": [],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 0,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

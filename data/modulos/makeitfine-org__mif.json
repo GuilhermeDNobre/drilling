@@ -1,0 +1,182 @@
+{
+  "repo": "makeitfine-org/mif",
+  "commit": "ffdb9d6d2deef009d59ec87cfb8c19a8eff3217a",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "makeitfine",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "cache-service",
+      "dir": "cache-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "intro-service",
+      "dir": "intro-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "kafka",
+      "dir": "kafka",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "mainside",
+      "dir": "mainside",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "mq-consume",
+      "dir": "mq-consume",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "mq-publish",
+      "dir": "mq-publish",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "util",
+      "dir": "util",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "yaypay",
+      "dir": "yaypay",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "util",
+      "dir": "util",
+      "dependentes_diretos": [
+        "cache-service",
+        "kafka",
+        "mq-consume",
+        "mq-publish"
+      ],
+      "dependentes_total": [
+        "cache-service",
+        "kafka",
+        "mq-consume",
+        "mq-publish"
+      ],
+      "abrangencia": 4,
+      "abrangencia_direta": 4
+    }
+  ],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 7,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 0.5714,
+  "avisos": []
+}

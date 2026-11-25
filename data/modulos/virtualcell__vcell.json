@@ -1,0 +1,382 @@
+{
+  "repo": "virtualcell/vcell",
+  "commit": "f7ece6cf693d86c0863cbeca17054f7e301026ec",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "vcell-pom",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "vcell-admin",
+      "dir": "vcell-admin",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "vcell-client",
+        "vcell-core",
+        "vcell-restclient",
+        "vcell-server",
+        "vcell-vmicro"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-client": [
+          "compile"
+        ],
+        "vcell-core": [
+          "compile"
+        ],
+        "vcell-restclient": [
+          "compile"
+        ],
+        "vcell-server": [
+          "compile"
+        ],
+        "vcell-vmicro": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "infra_token": "admin"
+    },
+    {
+      "nome": "vcell-api",
+      "dir": "vcell-api",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "vcell-api-types",
+        "vcell-core",
+        "vcell-math",
+        "vcell-server",
+        "vcell-util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-api-types": [
+          "compile"
+        ],
+        "vcell-core": [
+          "compile"
+        ],
+        "vcell-math": [
+          "compile"
+        ],
+        "vcell-server": [
+          "compile"
+        ],
+        "vcell-util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-api-types",
+      "dir": "vcell-api-types",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "vcell-core"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-core": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-apiclient",
+      "dir": "vcell-apiclient",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "vcell-api-types",
+        "vcell-core",
+        "vcell-restclient"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-api-types": [
+          "compile"
+        ],
+        "vcell-core": [
+          "compile"
+        ],
+        "vcell-restclient": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "vcell-cli",
+      "dir": "vcell-cli",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "vcell-core"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-core": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-client",
+      "dir": "vcell-client",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "vcell-api-types",
+        "vcell-apiclient",
+        "vcell-core",
+        "vcell-math",
+        "vcell-restclient",
+        "vcell-util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-api-types": [
+          "compile"
+        ],
+        "vcell-apiclient": [
+          "compile"
+        ],
+        "vcell-core": [
+          "compile"
+        ],
+        "vcell-math": [
+          "compile"
+        ],
+        "vcell-restclient": [
+          "compile"
+        ],
+        "vcell-util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-core",
+      "dir": "vcell-core",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "vcell-math",
+        "vcell-util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-math": [
+          "compile"
+        ],
+        "vcell-util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-math",
+      "dir": "vcell-math",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "vcell-util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-rest",
+      "dir": "vcell-rest",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [
+        "vcell-core",
+        "vcell-server"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-core": [
+          "compile"
+        ],
+        "vcell-server": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [
+        "vcell-restclient"
+      ]
+    },
+    {
+      "nome": "vcell-restclient",
+      "dir": "vcell-restclient",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "vcell-core",
+        "vcell-util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-core": [
+          "compile"
+        ],
+        "vcell-util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "componente_transitivo"
+    },
+    {
+      "nome": "vcell-server",
+      "dir": "vcell-server",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "vcell-core",
+        "vcell-math",
+        "vcell-util"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-core": [
+          "compile"
+        ],
+        "vcell-math": [
+          "compile"
+        ],
+        "vcell-util": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-util",
+      "dir": "vcell-util",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "vcell-vmicro",
+      "dir": "vcell-vmicro",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "vcell-client",
+        "vcell-core"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "vcell-client": [
+          "compile"
+        ],
+        "vcell-core": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "vcell-api-types",
+      "dir": "vcell-api-types",
+      "dependentes_diretos": [
+        "vcell-api",
+        "vcell-client"
+      ],
+      "dependentes_total": [
+        "vcell-api",
+        "vcell-client",
+        "vcell-vmicro"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 2
+    }
+  ],
+  "componentes_transitivos": [
+    {
+      "nome": "vcell-apiclient",
+      "dir": "vcell-apiclient",
+      "dependentes_diretos": [
+        "vcell-client"
+      ],
+      "dependentes_total": [
+        "vcell-client",
+        "vcell-vmicro"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 1
+    },
+    {
+      "nome": "vcell-restclient",
+      "dir": "vcell-restclient",
+      "dependentes_diretos": [
+        "vcell-client"
+      ],
+      "dependentes_total": [
+        "vcell-client",
+        "vcell-vmicro"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 1
+    }
+  ],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 9,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 0.3333,
+  "avisos": []
+}

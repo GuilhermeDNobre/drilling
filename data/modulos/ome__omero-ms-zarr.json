@@ -1,0 +1,29 @@
+{
+  "repo": "ome/omero-ms-zarr",
+  "commit": "39bd3d3c969e31c250facfb0313082d81f801d9b",
+  "build": "gradle",
+  "modulos": [
+    {
+      "nome": "omero-ms-zarr",
+      "dir": ".",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "gradle",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

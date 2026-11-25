@@ -1,0 +1,588 @@
+{
+  "repo": "recklyss/scaffold-cloud",
+  "commit": "d242fdd8fb4bb92e44c345e3399d4a073a650d8a",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "scaffold-cloud",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "scaffold-business",
+      "dir": "scaffold-business",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-business-sys-api",
+        "scaffold-business-thirdparty-api",
+        "scaffold-core-code"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-business-sys-api": [
+          "compile"
+        ],
+        "scaffold-business-thirdparty-api": [
+          "compile"
+        ],
+        "scaffold-core-code": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "scaffold-business-api",
+      "dir": "scaffold-business-api",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-core-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "scaffold-business-sys-api",
+      "dir": "scaffold-business-api/scaffold-business-sys-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-core-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-business-thirdparty-api",
+      "dir": "scaffold-business-api/scaffold-business-thirdparty-api",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-core-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-business-job-service",
+      "dir": "scaffold-business/scaffold-business-job-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [
+        "scaffold-business-sys-api",
+        "scaffold-business-thirdparty-api",
+        "scaffold-core-code"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-business-sys-api": [
+          "compile"
+        ],
+        "scaffold-business-thirdparty-api": [
+          "compile"
+        ],
+        "scaffold-core-code": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-business-sys-service",
+      "dir": "scaffold-business/scaffold-business-sys-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "scaffold-business-sys-api",
+        "scaffold-business-thirdparty-api",
+        "scaffold-core-code"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-business-sys-api": [
+          "compile"
+        ],
+        "scaffold-business-thirdparty-api": [
+          "compile"
+        ],
+        "scaffold-core-code": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-business-thirdparty-service",
+      "dir": "scaffold-business/scaffold-business-thirdparty-service",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [
+        "scaffold-business-sys-api",
+        "scaffold-business-thirdparty-api",
+        "scaffold-core-code"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-business-sys-api": [
+          "compile"
+        ],
+        "scaffold-business-thirdparty-api": [
+          "compile"
+        ],
+        "scaffold-core-code": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-config",
+      "dir": "scaffold-config",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "scaffold-config-client",
+      "dir": "scaffold-config/scaffold-config-client",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-config-server",
+      "dir": "scaffold-config/scaffold-config-server",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "configserver"
+    },
+    {
+      "nome": "scaffold-core",
+      "dir": "scaffold-core",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "scaffold-core-code",
+      "dir": "scaffold-core/scaffold-core-code",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-core-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-core-common",
+      "dir": "scaffold-core/scaffold-core-common",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-core-plugin",
+      "dir": "scaffold-core/scaffold-core-plugin",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "scaffold-core-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-eureka",
+      "dir": "scaffold-eureka",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "eureka"
+    },
+    {
+      "nome": "scaffold-feign",
+      "dir": "scaffold-feign",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "scaffold-feign-sys",
+      "dir": "scaffold-feign/scaffold-feign-sys",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-business-sys-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-business-sys-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-feign-thirdparty",
+      "dir": "scaffold-feign/scaffold-feign-thirdparty",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-business-thirdparty-api"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-business-thirdparty-api": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-route",
+      "dir": "scaffold-route",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "scaffold-core-code",
+        "scaffold-feign-sys",
+        "scaffold-feign-thirdparty"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-code": [
+          "compile"
+        ],
+        "scaffold-feign-sys": [
+          "compile"
+        ],
+        "scaffold-feign-thirdparty": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "scaffold-route-app",
+      "dir": "scaffold-route/scaffold-route-app",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [
+        "scaffold-core-code",
+        "scaffold-feign-sys",
+        "scaffold-feign-thirdparty"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-code": [
+          "compile"
+        ],
+        "scaffold-feign-sys": [
+          "compile"
+        ],
+        "scaffold-feign-thirdparty": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-route-openapi",
+      "dir": "scaffold-route/scaffold-route-openapi",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main"
+      ],
+      "deps_internas": [
+        "scaffold-core-code",
+        "scaffold-feign-sys",
+        "scaffold-feign-thirdparty"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-code": [
+          "compile"
+        ],
+        "scaffold-feign-sys": [
+          "compile"
+        ],
+        "scaffold-feign-thirdparty": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-route-operate",
+      "dir": "scaffold-route/scaffold-route-operate",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "scaffold-core-code",
+        "scaffold-feign-sys",
+        "scaffold-feign-thirdparty"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-code": [
+          "compile"
+        ],
+        "scaffold-feign-sys": [
+          "compile"
+        ],
+        "scaffold-feign-thirdparty": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-txmanager",
+      "dir": "scaffold-tx-manager",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "scaffold-core-common"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "scaffold-core-common": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "scaffold-zuul",
+      "dir": "scaffold-zuul",
+      "tipo": "infra",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "infra_token": "zuul"
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "scaffold-core-common",
+      "dir": "scaffold-core/scaffold-core-common",
+      "dependentes_diretos": [
+        "scaffold-core-plugin",
+        "scaffold-txmanager"
+      ],
+      "dependentes_total": [
+        "scaffold-business-job-service",
+        "scaffold-business-sys-service",
+        "scaffold-business-thirdparty-service",
+        "scaffold-core-plugin",
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate",
+        "scaffold-txmanager"
+      ],
+      "abrangencia": 8,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "scaffold-business-sys-api",
+      "dir": "scaffold-business-api/scaffold-business-sys-api",
+      "dependentes_diretos": [
+        "scaffold-business-job-service",
+        "scaffold-business-sys-service",
+        "scaffold-business-thirdparty-service"
+      ],
+      "dependentes_total": [
+        "scaffold-business-job-service",
+        "scaffold-business-sys-service",
+        "scaffold-business-thirdparty-service",
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "abrangencia": 6,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "scaffold-business-thirdparty-api",
+      "dir": "scaffold-business-api/scaffold-business-thirdparty-api",
+      "dependentes_diretos": [
+        "scaffold-business-job-service",
+        "scaffold-business-sys-service",
+        "scaffold-business-thirdparty-service"
+      ],
+      "dependentes_total": [
+        "scaffold-business-job-service",
+        "scaffold-business-sys-service",
+        "scaffold-business-thirdparty-service",
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "abrangencia": 6,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "scaffold-core-code",
+      "dir": "scaffold-core/scaffold-core-code",
+      "dependentes_diretos": [
+        "scaffold-business-job-service",
+        "scaffold-business-sys-service",
+        "scaffold-business-thirdparty-service",
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "dependentes_total": [
+        "scaffold-business-job-service",
+        "scaffold-business-sys-service",
+        "scaffold-business-thirdparty-service",
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "abrangencia": 6,
+      "abrangencia_direta": 6
+    },
+    {
+      "nome": "scaffold-feign-sys",
+      "dir": "scaffold-feign/scaffold-feign-sys",
+      "dependentes_diretos": [
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "dependentes_total": [
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    },
+    {
+      "nome": "scaffold-feign-thirdparty",
+      "dir": "scaffold-feign/scaffold-feign-thirdparty",
+      "dependentes_diretos": [
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "dependentes_total": [
+        "scaffold-route-app",
+        "scaffold-route-openapi",
+        "scaffold-route-operate"
+      ],
+      "abrangencia": 3,
+      "abrangencia_direta": 3
+    }
+  ],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 9,
+  "i6": true,
+  "i7": true,
+  "proporcao_servicos_dependentes": 0.8889,
+  "avisos": []
+}

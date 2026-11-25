@@ -1,0 +1,39 @@
+{
+  "repo": "polytechnice-si/4a_isa_thecookiefactory",
+  "commit": "cef2f2f53b42b1e72786ed5e6d13c2dbdd9b9527",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "tcf-client",
+      "dir": "client",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "docker-compose"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "tcf-backend",
+      "dir": "j2e",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

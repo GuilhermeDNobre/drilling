@@ -1,0 +1,104 @@
+{
+  "repo": "hygieia/execdashboard",
+  "commit": "cbc2fe40405bd8f7b262cef100164df4796f45f5",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "HygieiaExec",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "exec-analysis",
+      "dir": "exec-analysis",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "exec-core"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "exec-core": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "exec-api",
+      "dir": "exec-api",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "@SpringBootApplication",
+        "main",
+        "Dockerfile",
+        "docker-compose"
+      ],
+      "deps_internas": [
+        "exec-core"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "exec-core": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "exec-core",
+      "dir": "exec-core",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "exec-ui",
+      "dir": "exec-ui",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "exec-core",
+      "dir": "exec-core",
+      "dependentes_diretos": [
+        "exec-analysis",
+        "exec-api"
+      ],
+      "dependentes_total": [
+        "exec-analysis",
+        "exec-api"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    }
+  ],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 2,
+  "i6": false,
+  "i7": true,
+  "proporcao_servicos_dependentes": 1.0,
+  "avisos": []
+}

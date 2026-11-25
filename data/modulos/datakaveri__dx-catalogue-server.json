@@ -1,0 +1,28 @@
+{
+  "repo": "datakaveri/dx-catalogue-server",
+  "commit": "8a4f2acf2e53a8e373374bc0a73d706b801a396c",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "iudx.catalogue.server",
+      "dir": ".",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main",
+        "Dockerfile"
+      ],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    }
+  ],
+  "componentes": [],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 1,
+  "i6": false,
+  "i7": false,
+  "proporcao_servicos_dependentes": 0.0,
+  "avisos": []
+}

@@ -1,0 +1,188 @@
+{
+  "repo": "hubspot/baragon",
+  "commit": "ab536840edfbb2a3012313d909348e82aba2c86b",
+  "build": "maven",
+  "modulos": [
+    {
+      "nome": "Baragon",
+      "dir": ".",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "agregador"
+    },
+    {
+      "nome": "BaragonAgentService",
+      "dir": "BaragonAgentService",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "BaragonCore",
+        "BaragonData"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "BaragonCore": [
+          "compile"
+        ],
+        "BaragonData": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "BaragonClient",
+      "dir": "BaragonClient",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "BaragonCore"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "BaragonCore": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "BaragonCore",
+      "dir": "BaragonCore",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "BaragonData",
+      "dir": "BaragonData",
+      "tipo": "componente",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "BaragonCore"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "BaragonCore": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "BaragonService",
+      "dir": "BaragonService",
+      "tipo": "servico",
+      "evidencia_servico": [
+        "main"
+      ],
+      "deps_internas": [
+        "BaragonCore",
+        "BaragonData",
+        "BaragonUI"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "BaragonCore": [
+          "compile"
+        ],
+        "BaragonData": [
+          "compile"
+        ],
+        "BaragonUI": [
+          "runtime"
+        ]
+      },
+      "deps_teste_ignoradas": []
+    },
+    {
+      "nome": "BaragonServiceIntegrationTests",
+      "dir": "BaragonServiceIntegrationTests",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [
+        "BaragonClient",
+        "BaragonCore"
+      ],
+      "papel": "teste"
+    },
+    {
+      "nome": "BaragonUI",
+      "dir": "BaragonUI",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [],
+      "build": "maven",
+      "deps_configuracoes": {},
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    },
+    {
+      "nome": "BaragonWatcher",
+      "dir": "BaragonWatcher",
+      "tipo": "outro",
+      "evidencia_servico": [],
+      "deps_internas": [
+        "BaragonCore"
+      ],
+      "build": "maven",
+      "deps_configuracoes": {
+        "BaragonCore": [
+          "compile"
+        ]
+      },
+      "deps_teste_ignoradas": [],
+      "papel": "biblioteca_nao_compartilhada"
+    }
+  ],
+  "componentes": [
+    {
+      "nome": "BaragonCore",
+      "dir": "BaragonCore",
+      "dependentes_diretos": [
+        "BaragonAgentService",
+        "BaragonService"
+      ],
+      "dependentes_total": [
+        "BaragonAgentService",
+        "BaragonService"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    },
+    {
+      "nome": "BaragonData",
+      "dir": "BaragonData",
+      "dependentes_diretos": [
+        "BaragonAgentService",
+        "BaragonService"
+      ],
+      "dependentes_total": [
+        "BaragonAgentService",
+        "BaragonService"
+      ],
+      "abrangencia": 2,
+      "abrangencia_direta": 2
+    }
+  ],
+  "componentes_transitivos": [],
+  "modulos_sem_codigo_compartilhados": [],
+  "n_servicos": 2,
+  "i6": false,
+  "i7": true,
+  "proporcao_servicos_dependentes": 1.0,
+  "avisos": []
+}
