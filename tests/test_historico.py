@@ -167,3 +167,23 @@ def test_commit_so_fora_de_modulos_gera_linha_vazia(tmp_path):
     H.extrair(repo, mj, tmp_path / "c.csv")
     df = pd.read_csv(tmp_path / "c.csv", keep_default_na=False)
     assert len(df) == 1 and df.loc[0, "servicos"] == "" and df.loc[0, "n_arquivos"] == 2
+
+
+def test_caminhos_do_commit_equivale_a_modified_files(repo_sintetico):
+    """O caminho rapido (sem patch) usa os mesmos arquivos que `modified_files` (caminho efetivo =
+    new_path, ou old_path se removido), inclusive no primeiro commit, em renomeacoes e remocoes."""
+    from pydriller import Repository
+
+    repo = repo_sintetico[0]
+
+    def efetivo(pares):
+        return sorted(str(n or o).replace("\\", "/") for o, n in pares)
+
+    n = renomeacoes = 0
+    for c in Repository(str(repo), only_no_merge=True).traverse_commits():
+        esperado = [(mf.old_path, mf.new_path) for mf in c.modified_files]
+        obtido = H.caminhos_do_commit(c)
+        assert efetivo(obtido) == efetivo(esperado), c.hash
+        renomeacoes += sum(1 for o, nw in obtido if o and nw and o != nw)
+        n += 1
+    assert n >= 3 and renomeacoes >= 1

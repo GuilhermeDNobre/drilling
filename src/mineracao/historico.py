@@ -114,6 +114,22 @@ def ramo_padrao(repo_dir: str | Path) -> Optional[str]:
     return None
 
 
+def caminhos_do_commit(commit) -> list[tuple[Optional[str], Optional[str]]]:
+    """Pares (old_path, new_path) dos arquivos alterados pelo commit, como em ``commit.modified_files``
+    (mesmo ``git diff`` com detecção de renomeação), mas SEM gerar os patches: o ``create_patch=True`` do
+    PyDriller custa ordens de grandeza em commits grandes e aqui só os caminhos são usados."""
+    from git import NULL_TREE
+
+    c = commit._c_object
+    if len(c.parents) == 1:
+        diffs = c.parents[0].diff(other=c, paths=None, create_patch=False)
+    elif not c.parents:  # primeiro commit: contra a árvore nula, igual ao PyDriller
+        diffs = c.diff(NULL_TREE, paths=None, create_patch=False)
+    else:  # merge: PyDriller devolve lista vazia
+        diffs = []
+    return [(d.a_path or None, d.b_path or None) for d in diffs]
+
+
 def _fmt(itens: Iterable[str]) -> str:
     return ";".join(sorted(set(itens)))
 
@@ -139,8 +155,8 @@ def extrair(repo_dir: str | Path, modulos_json: str | Path, saida_csv: str | Pat
         for commit in Repository(str(repo_dir), **kwargs).traverse_commits():
             servicos, componentes, outros = set(), set(), set()
             caminhos = set()
-            for mf in commit.modified_files:  # só caminhos; sem métricas/diffs
-                caminho = mf.new_path if mf.new_path else mf.old_path
+            for old_path, new_path in caminhos_do_commit(commit):  # só caminhos; sem patches
+                caminho = new_path if new_path else old_path
                 caminhos.add(caminho)
                 mod = mapa.modulo_de(caminho)
                 if mod is None:
