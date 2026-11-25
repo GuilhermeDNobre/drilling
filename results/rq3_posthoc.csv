@@ -1,0 +1,4 @@
+teste,n,estatistica,p,mediana_contrato,mediana_demais
+spearman_n_commits_x_taxa,40,-0.4786381591586119,0.00178273379360944,,
+spearman_n_arquivos_fonte_x_taxa,40,-0.48500035027448535,0.0015148926048700311,,
+mwu_contrato_vs_demais,8/32,172.5,0.13570974122833013,0.8844086021505376,0.6833333333333333
