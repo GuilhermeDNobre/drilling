@@ -1,0 +1,10 @@
+sistema,n_inspecionados,dependencia_componente,dependencia_contrato,transversal_lote,feature_transversal,outro,n_reflete_real,prop_reflete_real
+abixen__abixen-platform,20,3,9,6,2,0,12,0.600
+asc-lab__micronaut-microservices-poc,20,0,2,14,1,3,2,0.100
+makeitfine-org__mif,20,0,4,16,0,0,4,0.200
+mrbw__chaos-monkey-spring-boot-demo,20,0,0,13,6,1,0,0.000
+pravega__pravega,20,12,4,3,0,1,16,0.800
+projecteka__consent-manager,12,5,0,1,2,4,5,0.417
+recklyss__scaffold-cloud,20,11,0,9,0,0,11,0.550
+spinnaker__spinnaker,20,3,11,5,0,1,14,0.700
+TOTAL,152,34,30,67,11,10,64,0.421
